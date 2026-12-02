@@ -1,5 +1,13 @@
 <?php
 /** @var string $contentHTML */
+/** @var \Framework\Auth\AppUser $user */
+$isLogged = $user->isLoggedIn();
+$isAdmin = $isLogged && $user->hasRole('admin');
+$isTechnik = $isLogged && $user->hasRole('technik');
+if (!headers_sent()) {
+    header('Cache-Control: no-store, no-cache, must-revalidate');
+    header('Pragma: no-cache');
+}
 ?>
 <!DOCTYPE html>
 <html lang="sk">
@@ -33,7 +41,11 @@
         <button class="btn-icon" aria-label="Upozornenia">
           <i class="fa-regular fa-bell"></i>
         </button>
-        <div class="user-badge">Ján Novák (Technik)</div>
+        <?php if ($isLogged): ?>
+          <div class="user-badge"><?= htmlspecialchars($user->getName()) ?> (<?= htmlspecialchars($user->getRoleLabel()) ?>)</div>
+        <?php else: ?>
+          <a href="?c=auth&a=login" class="btn-primary">Prihlásiť sa</a>
+        <?php endif; ?>
       </div>
     </header>
 
@@ -46,23 +58,33 @@
         <a href="?c=home" class="nav-link <?= (!isset($_GET['a']) || $_GET['a'] == 'index') ? 'active' : '' ?>">
             <i class="fa-solid fa-table-cells-large"></i> Dashboard
         </a>
+        <?php if ($isAdmin || $isTechnik): ?>
         <a href="?c=equipment" class="nav-link <?= (isset($_GET['c']) && $_GET['c'] == 'equipment') ? 'active' : '' ?>">
             <i class="fa-solid fa-microphone-lines"></i> Technika
         </a>
+        <?php endif; ?>
+        <?php if ($isLogged): ?>
         <a href="?c=box" class="nav-link <?= (isset($_GET['c']) && $_GET['c'] == 'box') ? 'active' : '' ?>">
             <i class="fa-solid fa-box-archive"></i> Boxy
         </a>
         <a href="#" class="nav-link"><i class="fa-solid fa-truck"></i> Vozidlá</a>
         <a href="#" class="nav-link"><i class="fa-solid fa-screwdriver-wrench"></i> Servis</a>
-        
+        <?php endif; ?>
+        <?php if ($isAdmin): ?>
+
         <div class="nav-divider"></div>
-        
+
         <a href="#" class="nav-link"><i class="fa-solid fa-tags"></i> Kategórie</a>
         <a href="#" class="nav-link"><i class="fa-solid fa-users"></i> Používatelia</a>
+        <?php endif; ?>
       </nav>
 
       <div class="nav-group">
-        <a href="#" class="nav-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Odhlásiť sa</a>
+        <?php if ($isLogged): ?>
+        <a href="?c=auth&a=logout" class="nav-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Odhlásiť sa</a>
+        <?php else: ?>
+        <a href="?c=auth&a=login" class="nav-link"><i class="fa-solid fa-arrow-right-to-bracket"></i> Prihlásiť sa</a>
+        <?php endif; ?>
       </div>
     </aside>
 

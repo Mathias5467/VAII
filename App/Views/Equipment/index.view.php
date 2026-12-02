@@ -1,14 +1,18 @@
 <?php
 /** @var \App\Models\Equipment[] $equipment */
+/** @var \Framework\Auth\AppUser $user */
+$isAdmin = $user->hasRole('admin');
 ?>
 
 <nav class="breadcrumb">Domov &gt; Technika (DB)</nav>
 
 <div class="page-header">
     <h1 class="page-title">Evidencia techniky</h1>
+    <?php if ($isAdmin): ?>
     <a href="?c=equipment&a=create" class="btn-primary">
         <i class="fa-solid fa-plus"></i> Nové zariadenie
     </a>
+    <?php endif; ?>
 </div>
 
 <div class="filter-card" id="equipment-filters">
@@ -69,9 +73,11 @@
                             <a href="?c=equipment&a=edit&id=<?= $item->getId() ?>" class="btn-action" title="Upraviť">
                                 <i class="fa-solid fa-pen"></i>
                             </a>
+                            <?php if ($isAdmin): ?>
                             <a href="?c=equipment&a=delete&id=<?= $item->getId() ?>" class="btn-action" title="Zmazať" style="color: #991b1b;" onclick="return confirm('Naozaj chcete zmazať toto zariadenie?')">
                                 <i class="fa-solid fa-trash"></i>
                             </a>
+                            <?php endif; ?>
                         </div>
                     </td>
                 </tr>

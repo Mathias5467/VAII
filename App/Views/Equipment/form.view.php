@@ -1,7 +1,9 @@
 <?php
     /** @var \App\Models\Equipment|null $equipment */
     /** @var \App\Models\Box[] $boxes */
+    /** @var \Framework\Auth\AppUser $user */
     $equipment = $equipment ?? null;
+    $readonly = $user->hasRole('admin') ? '' : 'disabled';
 ?>
 
 <nav class="breadcrumb">Domov &gt; Technika &gt; <?= $equipment ? 'Úprava' : 'Pridanie' ?></nav>
@@ -19,19 +21,19 @@
 
         <div style="margin-bottom: 1rem;">
             <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Sériové číslo (SN):</label>
-            <input type="text" name="serial_number" required style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;" 
+            <input type="text" name="serial_number" required <?= $readonly ?> style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;" 
                    value="<?= $equipment ? htmlspecialchars($equipment->getSerialNumber()) : '' ?>">
         </div>
 
         <div style="margin-bottom: 1rem;">
             <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Názov zariadenia:</label>
-            <input type="text" name="name" required style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;"
+            <input type="text" name="name" required <?= $readonly ?> style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;"
                    value="<?= $equipment ? htmlspecialchars($equipment->getName()) : '' ?>">
         </div>
 
         <div style="margin-bottom: 1rem;">
             <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Kategória:</label>
-            <select name="category" style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;">
+            <select name="category" <?= $readonly ?> style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;">
                 <option value="Mikrofóny" <?= ($equipment && $equipment->getCategory() == 'Mikrofóny') ? 'selected' : '' ?>>Mikrofóny</option>
                 <option value="Mixpulty" <?= ($equipment && $equipment->getCategory() == 'Mixpulty') ? 'selected' : '' ?>>Mixpulty</option>
                 <option value="Kabeláž" <?= ($equipment && $equipment->getCategory() == 'Kabeláž') ? 'selected' : '' ?>>Kabeláž</option>
@@ -40,7 +42,7 @@
 
         <div style="margin-bottom: 1rem;">
             <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Umiestnenie (Box):</label>
-            <select name="box_id" style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;">
+            <select name="box_id" <?= $readonly ?> style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;">
                 <option value="">-- Sklad (Bez boxu) --</option>
                 <?php foreach ($boxes as $b): ?>
                     <option value="<?= $b->getId() ?>" <?= ($equipment && $equipment->getBoxId() == $b->getId()) ? 'selected' : '' ?>>

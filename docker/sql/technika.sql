@@ -1,3 +1,11 @@
+CREATE TABLE IF NOT EXISTS `users` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `username` VARCHAR(50) NOT NULL UNIQUE,
+    `password_hash` VARCHAR(255) NOT NULL,
+    `name` VARCHAR(100) NOT NULL,
+    `role` ENUM('admin', 'technik', 'sofer') NOT NULL
+);
+
 
 CREATE TABLE IF NOT EXISTS `boxes` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,
@@ -25,3 +33,8 @@ INSERT INTO `equipment` (`serial_number`, `name`, `category`, `box_id`, `status`
 ('#0441', 'Soundcraft Si', 'Mixpulty', NULL, 'V servise'),
 ('#1092', 'XLR Kábel 10m', 'Kabeláž', 2, 'Poškodená'),
 ('#0221', 'Shure Beta 58A', 'Mikrofóny', 1, 'Dostupná');
+
+INSERT INTO `users` (`username`, `password_hash`, `name`, `role`) VALUES
+('admin', '$2y$10$lFSH1XdHE1boiYIdsLW8Jufb7CoPEyrsgU5uJmuXTbOteTezJtlEC', 'Peter Správca', 'admin'),
+('technik', '$2y$10$CqD6huaelGUDpKplsvbaQOgUU8aIR5PuL4JMV1tNuxhIVmHHYf1Bu', 'Ján Novák', 'technik'),
+('sofer', '$2y$10$c7ZEZY/MZQmPlF4TGYWLXOlxFtjT5QsO/6ME7kzcNuLm.ePjnvWO.', 'Marek Vodič', 'sofer');

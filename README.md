@@ -4,6 +4,17 @@ Matúš Pytel
 
 5ZYI31
 
+## Testovacie používateľské účty
+Účty sú súčasťou dumpu `docker/sql/technika.sql`, heslá sú v databáze uložené ako bcrypt hash.
+
+| Rola | Prihlasovacie meno | Heslo | Oprávnenia |
+|------|--------------------|-------|------------|
+| Správca skladu (admin) | `admin` | `admin123` | plný CRUD nad technikou a boxami |
+| Technik | `technik` | `technik123` | zoznam techniky a boxov, zmena stavu techniky (nemôže pridávať, mazať ani meniť ostatné údaje) |
+| Šofér | `sofer` | `sofer123` | zoznam boxov (iba čítanie), bez prístupu k technike |
+
+Neprihlásený návštevník vidí iba úvodnú stránku a prihlasovací formulár. Pri pokuse o prístup na chránenú stránku je presmerovaný na prihlásenie, prihlásený používateľ bez oprávnenia dostane chybu 403. Kontrola prebieha na strane servera (metóda `authorize()` v kontroléroch), takže sa nedá obísť priamym zadaním URL. Registrácia nie je implementovaná, pretože ide o interný systém, v ktorom kontá zakladá správca.
+
 ## Stručný opis projektu
 SonusBox je špecializovaný webový informačný systém navrhnutý pre potreby zvukárov. Projekt rieši dlhodobý problém neprehľadnej evidencie náchylnej zvukárskej techniky, absenciu sledovania jej technického stavu (poškodenia, servis) a neefektívne plánovanie logistiky pri nakladaní techniky do prepravných boxov a tých do vozidiel pred vystúpeniami.
 

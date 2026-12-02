@@ -8,6 +8,14 @@ use Framework\Http\Responses\Response;
 
 class HomeController extends BaseController
 {
+    public function authorize(Request $request, string $action): bool
+    {
+        if ($action === 'technika') {
+            return $this->user->isLoggedIn();
+        }
+        return true;
+    }
+
     /**
      * Akcia pre úvodnú stránku (Dashboard s placeholderom)
      * URL: ?c=home
