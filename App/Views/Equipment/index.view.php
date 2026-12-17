@@ -47,16 +47,17 @@ $statusBadge = [
                 <?php
                 $boxObj = $item->getBoxObj();
                 $boxCode = $boxObj ? $boxObj->getCode() : 'Sklad';
+                $categoryName = $item->getCategoryObj()?->getName() ?? '';
                 $status = $item->getStatus();
                 ?>
                 <tr data-serial="<?= htmlspecialchars($item->getSerialNumber()) ?>"
                     data-name="<?= htmlspecialchars($item->getName()) ?>"
-                    data-category="<?= htmlspecialchars($item->getCategory()) ?>"
+                    data-category="<?= htmlspecialchars($categoryName) ?>"
                     data-box="<?= htmlspecialchars($boxCode) ?>"
                     data-status="<?= htmlspecialchars($status) ?>">
                     <td data-label="SN" class="mono"><?= htmlspecialchars($item->getSerialNumber()) ?></td>
                     <td data-label="Zariadenie" class="font-semibold"><?= htmlspecialchars($item->getName()) ?></td>
-                    <td data-label="Kategória"><?= htmlspecialchars($item->getCategory()) ?></td>
+                    <td data-label="Kategória"><?= htmlspecialchars($categoryName) ?></td>
                     <td data-label="Box">
                         <span class="rounded bg-page px-2 py-0.5 font-mono text-xs"><?= htmlspecialchars($boxCode) ?></span>
                     </td>

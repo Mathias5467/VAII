@@ -36,11 +36,12 @@ CREATE TABLE IF NOT EXISTS `equipment` (
     `name` VARCHAR(100) NOT NULL,
     `manufacturer` VARCHAR(100) NULL,
     `model` VARCHAR(100) NULL,
-    `category` VARCHAR(50) NOT NULL,
+    `category_id` INT NOT NULL,
     `box_id` INT NULL,
     `status` VARCHAR(20) NOT NULL,
     `note` TEXT NULL,
     `acquired_at` DATE NULL,
+    CONSTRAINT `fk_equipment_category` FOREIGN KEY (`category_id`) REFERENCES `categories`(`id`) ON DELETE RESTRICT,
     CONSTRAINT `fk_equipment_box` FOREIGN KEY (`box_id`) REFERENCES `boxes`(`id`) ON DELETE SET NULL
 );
 
@@ -103,15 +104,15 @@ INSERT INTO `boxes` (`id`, `code`, `description`, `vehicle_id`) VALUES
 (2, 'BOX-C3', 'Kabeláž XLR dlhá', 1),
 (3, 'RACK-01', 'Zosilňovače a DSP', 2);
 
-INSERT INTO `equipment` (`serial_number`, `name`, `manufacturer`, `model`, `category`, `box_id`, `status`, `note`, `acquired_at`) VALUES
-('#0812', 'Shure SM58', 'Shure', 'SM58', 'Mikrofóny', 1, 'Dostupná', NULL, '2024-03-15'),
-('#0441', 'Soundcraft Si Expression', 'Soundcraft', 'Si Expression 2', 'Mixpulty', NULL, 'V servise', 'Nefunguje fader na kanáli 5', '2022-09-01'),
-('#1092', 'XLR kábel 10 m', 'Cordial', 'CCM 10', 'Kabeláž', 2, 'Poškodená', 'Prasknutý konektor', '2023-05-20'),
-('#0221', 'Shure Beta 58A', 'Shure', 'Beta 58A', 'Mikrofóny', 1, 'Dostupná', NULL, '2024-03-15'),
-('#0555', 'Sennheiser e835', 'Sennheiser', 'e835', 'Mikrofóny', 1, 'Dostupná', NULL, '2024-06-10'),
-('#0777', 'Behringer X32 Compact', 'Behringer', 'X32 Compact', 'Mixpulty', 3, 'Dostupná', NULL, '2023-11-02'),
-('#1101', 'XLR kábel 5 m', 'Cordial', 'CCM 5', 'Kabeláž', 2, 'Dostupná', NULL, '2023-05-20'),
-('#0901', 'Allen & Heath SQ-5', 'Allen & Heath', 'SQ-5', 'Mixpulty', NULL, 'V servise', NULL, '2025-01-18');
+INSERT INTO `equipment` (`serial_number`, `name`, `manufacturer`, `model`, `category_id`, `box_id`, `status`, `note`, `acquired_at`) VALUES
+('#0812', 'Shure SM58', 'Shure', 'SM58', 1, 1, 'Dostupná', NULL, '2024-03-15'),
+('#0441', 'Soundcraft Si Expression', 'Soundcraft', 'Si Expression 2', 2, NULL, 'V servise', 'Nefunguje fader na kanáli 5', '2022-09-01'),
+('#1092', 'XLR kábel 10 m', 'Cordial', 'CCM 10', 3, 2, 'Poškodená', 'Prasknutý konektor', '2023-05-20'),
+('#0221', 'Shure Beta 58A', 'Shure', 'Beta 58A', 1, 1, 'Dostupná', NULL, '2024-03-15'),
+('#0555', 'Sennheiser e835', 'Sennheiser', 'e835', 1, 1, 'Dostupná', NULL, '2024-06-10'),
+('#0777', 'Behringer X32 Compact', 'Behringer', 'X32 Compact', 2, 3, 'Dostupná', NULL, '2023-11-02'),
+('#1101', 'XLR kábel 5 m', 'Cordial', 'CCM 5', 3, 2, 'Dostupná', NULL, '2023-05-20'),
+('#0901', 'Allen & Heath SQ-5', 'Allen & Heath', 'SQ-5', 2, NULL, 'V servise', NULL, '2025-01-18');
 
 INSERT INTO `equipment_service` (`equipment_id`, `description`, `date_from`, `date_to`, `cost`, `user_id`) VALUES
 (2, 'Nefunguje fader na kanáli 5, výmena potenciometra', '2026-12-03', NULL, NULL, 2),

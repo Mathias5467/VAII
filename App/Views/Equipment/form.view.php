@@ -1,12 +1,12 @@
 <?php
 /** @var \App\Models\Equipment|null $equipment */
+/** @var \App\Models\Category[] $categories */
 /** @var \App\Models\Box[] $boxes */
 /** @var \Framework\Auth\AppUser $user */
 
 $equipment = $equipment ?? null;
 $readonly = $user->hasRole('admin') ? '' : 'disabled';
-$categories = ['Mikrofóny', 'Mixpulty', 'Kabeláž'];
-$statuses = ['Dostupná', 'V servise', 'Poškodená'];
+$statuses = \App\Models\Equipment::STATUSES;
 ?>
 
 <div class="page-head">
@@ -32,11 +32,11 @@ $statuses = ['Dostupná', 'V servise', 'Poškodená'];
         </div>
 
         <div class="field">
-            <label for="category">Kategória</label>
-            <select id="category" name="category" <?= $readonly ?>>
+            <label for="category_id">Kategória</label>
+            <select id="category_id" name="category_id" <?= $readonly ?>>
                 <?php foreach ($categories as $category): ?>
-                    <option value="<?= $category ?>" <?= $equipment && $equipment->getCategory() === $category ? 'selected' : '' ?>>
-                        <?= $category ?>
+                    <option value="<?= $category->getId() ?>" <?= $equipment && $equipment->getCategoryId() === $category->getId() ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($category->getName()) ?>
                     </option>
                 <?php endforeach; ?>
             </select>

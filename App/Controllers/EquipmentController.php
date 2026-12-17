@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Models\Box;
 use App\Models\Equipment;
 use App\Models\User;
+use App\Models\Category;
 use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
@@ -12,9 +13,6 @@ use Framework\Http\Responses\Response;
 
 class EquipmentController extends BaseController
 {
-    private const STATUSES = ['Dostupná', 'V servise', 'Poškodená'];
-    private const CATEGORIES = ['Mikrofóny', 'Mixpulty', 'Kabeláž'];
-
     public function authorize(Request $request, string $action): bool
     {
         if (!$this->user->isLoggedIn()) {
@@ -40,6 +38,7 @@ class EquipmentController extends BaseController
     {
         return $this->html([
             'equipment' => null,
+            'categories' => Category::getAll(),
             'boxes' => Box::getAll()
         ], 'form');
     }
@@ -53,6 +52,7 @@ class EquipmentController extends BaseController
         }
         return $this->html([
             'equipment' => $equipment,
+            'categories' => Category::getAll(),
             'boxes' => Box::getAll()
         ], 'form');
     }
@@ -76,7 +76,7 @@ class EquipmentController extends BaseController
         }
 
         $status = $_POST['status'] ?? '';
-        if (!in_array($status, self::STATUSES, true)) {
+        if (!in_array($status, Equipment::STATUSES, true)) {
             throw new HttpException(400, 'Neplatný stav zariadenia.');
         }
         $equipment->setStatus($status);
@@ -84,11 +84,11 @@ class EquipmentController extends BaseController
         if ($isAdmin) {
             $equipment->setSerialNumber($_POST['serial_number'] ?? '');
             $equipment->setName($_POST['name'] ?? '');
-            $category = $_POST['category'] ?? '';
-            if (!in_array($category, self::CATEGORIES, true)) {
+            $category = Category::getOne((int)($_POST['category_id'] ?? 0));
+            if ($category === null) {
                 throw new HttpException(400, 'Neplatná kategória.');
             }
-            $equipment->setCategory($category);
+            $equipment->setCategoryId($category->getId());
 
             $box_id = $_POST['box_id'] ?? '';
             $equipment->setBoxId($box_id === '' ? null : (int)$box_id);

@@ -6,10 +6,11 @@ use Framework\Core\Model;
 
 class Equipment extends Model
 {
+    public const STATUSES = ['Dostupná', 'V servise', 'Poškodená'];
     protected int $id;
     protected string $serial_number;
     protected string $name;
-    protected string $category;
+    protected int $category_id;
     protected ?int $box_id = null;
     protected string $status;
     protected ?string $manufacturer = null;
@@ -25,8 +26,13 @@ class Equipment extends Model
     public function getName(): string { return $this->name; }
     public function setName(string $name): void { $this->name = $name; }
 
-    public function getCategory(): string { return $this->category; }
-    public function setCategory(string $category): void { $this->category = $category; }
+    public function getCategoryId(): int { return $this->category_id; }
+    public function setCategoryId(int $category_id): void { $this->category_id = $category_id; }
+
+    public function getCategoryObj(): ?Category
+    {
+        return $this->getOneRelated(Category::class, 'category_id');
+    }
 
     public function getBoxId(): ?int { return $this->box_id; }
     public function setBoxId(?int $box_id): void { $this->box_id = $box_id; }
