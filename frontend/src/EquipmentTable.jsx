@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getJson, postJson } from './api'
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown } from 'lucide-react';
 
 const emptyFilters = { search: '', category_id: '', status: '', box: '' }
 
@@ -10,8 +10,24 @@ const badgeClasses = {
   'Poškodená': 'badge-danger',
 }
 
-const inputClass =
-  'rounded-md border border-line-strong bg-surface px-3 py-2 text-sm focus:outline-2 focus:outline-accent'
+const inputClass = 'rounded-md border border-line-strong bg-surface px-3 py-2 text-sm focus:outline-2 focus:outline-accent';
+
+function SortHeader({ label, column, sort, onSort }) {
+  const active = sort.column === column;
+  const Icon = !active ? ChevronsUpDown : sort.dir === 'asc' ? ArrowUp : ArrowDown;
+
+  return (
+    <th aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+      <button
+        type="button"
+        onClick={() => onSort(column)}
+        className="inline-flex cursor-pointer items-center gap-1 font-semibold"
+      >
+        {label} <Icon size={14} />
+      </button>
+    </th>
+  )
+}
 
 export default function EquipmentTable({ config }) {
     const [filters, setFilters] = useState(emptyFilters);
@@ -20,32 +36,33 @@ export default function EquipmentTable({ config }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [savingId, setSavingId] = useState(null);
+    const [sort, setSort] = useState({ column: 'name', dir: 'asc' });
 
     useEffect(() => {
-        const controller = new AbortController()
+        const controller = new AbortController();
         setLoading(true);
 
         const timer = setTimeout(() => {
-        const params = new URLSearchParams({ c: 'equipment', a: 'list', page, ...filters })
+            const params = new URLSearchParams({ c: 'equipment', a: 'list', page, sort: sort.column, dir: sort.dir, ...filters })
 
-        getJson('?' + params, controller.signal)
-            .then((result) => {
-            setData(result)
-            setError('')
-            })
-            .catch((e) => {
-            if (e.name !== 'AbortError') setError(e.message)
-            })
-            .finally(() => {
-            if (!controller.signal.aborted) setLoading(false)
-            })
-        }, 250)
+            getJson('?' + params, controller.signal)
+                .then((result) => {
+                setData(result)
+                setError('')
+                })
+                .catch((e) => {
+                if (e.name !== 'AbortError') setError(e.message)
+                })
+                .finally(() => {
+                if (!controller.signal.aborted) setLoading(false)
+                })
+            }, 250)
 
-        return () => {
-        clearTimeout(timer)
-        controller.abort()
-        }
-    }, [filters, page])
+            return () => {
+            clearTimeout(timer)
+            controller.abort()
+            }
+    }, [filters, page, sort])
 
     const changeFilter = (key, value) => {
         setFilters({ ...filters, [key]: value })
@@ -54,6 +71,14 @@ export default function EquipmentTable({ config }) {
 
     const resetFilters = () => {
         setFilters(emptyFilters)
+        setPage(1)
+    }
+    
+    const changeSort = (column) => {
+        setSort((current) => ({
+            column,
+            dir: current.column === column && current.dir === 'asc' ? 'desc' : 'asc',
+        }))
         setPage(1)
     }
 
@@ -128,12 +153,12 @@ export default function EquipmentTable({ config }) {
             <table className="data-table">
             <thead>
                 <tr>
-                <th>SN</th>
-                <th>Zariadenie</th>
-                <th>Kategória</th>
-                <th>Box</th>
-                <th>Stav</th>
-                <th>Akcie</th>
+                    <SortHeader label="SN" column="serial_number" sort={sort} onSort={changeSort} />
+                    <SortHeader label="Zariadenie" column="name" sort={sort} onSort={changeSort} />
+                    <SortHeader label="Kategória" column="category" sort={sort} onSort={changeSort} />
+                    <SortHeader label="Box" column="box" sort={sort} onSort={changeSort} />
+                    <SortHeader label="Stav" column="status" sort={sort} onSort={changeSort} />
+                    <th>Akcie</th>
                 </tr>
             </thead>
             <tbody>

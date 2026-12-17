@@ -716,6 +716,10 @@
     display: none;
   }
 
+  .inline-flex {
+    display: inline-flex;
+  }
+
   .h-7 {
     height: calc(var(--spacing) * 7);
   }

@@ -15,6 +15,14 @@ use Framework\Http\Responses\ViewResponse;
 
 class EquipmentController extends BaseController
 {
+    private const SORTABLE = [
+        'serial_number' => 'serial_number',
+        'name' => 'name',
+        'category' => '(SELECT categories.name FROM categories WHERE categories.id = equipment.category_id)',
+        'box' => '(SELECT boxes.code FROM boxes WHERE boxes.id = equipment.box_id)',
+        'status' => 'status',
+    ];
+
     public function authorize(Request $request, string $action): bool
     {
         if (!$this->user->isLoggedIn()) {
@@ -115,7 +123,7 @@ class EquipmentController extends BaseController
         $pages = max(1, (int)ceil($total / $perPage));
         $page = min(max(1, (int)$request->get('page')), $pages);
 
-        $items = Equipment::getAll($where, $params, 'name', $perPage, ($page - 1) * $perPage);
+        $items = Equipment::getAll($where, $params, $this->orderBy($request), $perPage, ($page - 1) * $perPage);
 
         return $this->json([
             'items' => array_map(fn (Equipment $item) => $this->toArray($item), $items),
@@ -259,4 +267,13 @@ class EquipmentController extends BaseController
         $equipment->setStatus($status);
         $equipment->save();
     }
+
+    private function orderBy(Request $request): string
+    {
+        $column = self::SORTABLE[(string)$request->get('sort')] ?? self::SORTABLE['name'];
+        $direction = $request->get('dir') === 'desc' ? 'DESC' : 'ASC';
+
+        return "$column $direction, id";
+    }
+    
 }
