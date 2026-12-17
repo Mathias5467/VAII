@@ -21,6 +21,7 @@ $menu = [
     ['c' => 'home', 'label' => 'Dashboard', 'icon' => 'fa-table-cells-large', 'roles' => ['admin', 'technik', 'sofer']],
     ['c' => 'equipment', 'label' => 'Technika', 'icon' => 'fa-microphone-lines', 'roles' => ['admin', 'technik']],
     ['c' => 'box', 'label' => 'Boxy', 'icon' => 'fa-box-archive', 'roles' => ['admin', 'technik', 'sofer']],
+    ['c' => 'category', 'label' => 'Kategórie', 'icon' => 'fa-tags', 'roles' => ['admin']],
 ];
 ?>
 <!DOCTYPE html>

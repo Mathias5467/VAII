@@ -17,4 +17,9 @@ class Category extends Model
 
     public function getDescription(): string { return $this->description; }
     public function setDescription(string $description): void { $this->description = $description; }
+
+    public function getEquipmentCount(): int
+    {
+        return Equipment::getCount('category_id = ?', [$this->id]);
+    }
 }
