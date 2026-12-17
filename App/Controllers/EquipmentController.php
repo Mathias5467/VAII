@@ -24,8 +24,9 @@ class EquipmentController extends BaseController
             return true;
         }
         if ($this->user->hasRole(User::ROLE_TECHNIK)) {
-            return in_array($action, ['index', 'edit', 'store'], true);
+            return in_array($action, ['index', 'edit', 'store', 'list'], true);
         }
+
         return false;
     }
 
@@ -102,6 +103,25 @@ class EquipmentController extends BaseController
         return $this->redirect('?c=equipment');
     }
 
+    public function list(Request $request): Response
+    {
+        [$where, $params] = $this->filters($request);
+
+        $perPage = 10;
+        $total = Equipment::getCount($where, $params);
+        $pages = max(1, (int)ceil($total / $perPage));
+        $page = min(max(1, (int)$request->get('page')), $pages);
+
+        $items = Equipment::getAll($where, $params, 'name', $perPage, ($page - 1) * $perPage);
+
+        return $this->json([
+            'items' => array_map(fn (Equipment $item) => $this->toArray($item), $items),
+            'total' => $total,
+            'page' => $page,
+            'pages' => $pages,
+        ]);
+    }
+
     private function findEquipment(mixed $id): Equipment
     {
         $equipment = $id ? Equipment::getOne($id) : null;
@@ -156,5 +176,52 @@ class EquipmentController extends BaseController
             ->check('category_id', Category::getOne((int)$values['category_id']) !== null, 'Vyberte platnú kategóriu.')
             ->check('box_id', $values['box_id'] === '' || Box::getOne((int)$values['box_id']) !== null, 'Vybraný box neexistuje.')
             ->check('status', in_array($values['status'], Equipment::STATUSES, true), 'Vyberte platný stav.');
+    }
+
+    private function filters(Request $request): array
+    {
+        $conditions = [];
+        $params = [];
+
+        $search = trim((string)$request->get('search'));
+        if ($search !== '') {
+            $like = '%' . addcslashes($search, '%_\\') . '%';
+            $conditions[] = '(serial_number LIKE ? OR name LIKE ?)';
+            array_push($params, $like, $like);
+        }
+
+        $categoryId = (int)$request->get('category_id');
+        if ($categoryId > 0) {
+            $conditions[] = 'category_id = ?';
+            $params[] = $categoryId;
+        }
+
+        $status = (string)$request->get('status');
+        if (in_array($status, Equipment::STATUSES, true)) {
+            $conditions[] = 'status = ?';
+            $params[] = $status;
+        }
+
+        $box = (string)$request->get('box');
+        if ($box === 'none') {
+            $conditions[] = 'box_id IS NULL';
+        } elseif ((int)$box > 0) {
+            $conditions[] = 'box_id = ?';
+            $params[] = (int)$box;
+        }
+
+        return [$conditions ? implode(' AND ', $conditions) : null, $params];
+    }
+
+    private function toArray(Equipment $item): array
+    {
+        return [
+            'id' => $item->getId(),
+            'serial_number' => $item->getSerialNumber(),
+            'name' => $item->getName(),
+            'category' => $item->getCategoryObj()?->getName() ?? '',
+            'box' => $item->getBoxObj()?->getCode() ?? 'Sklad',
+            'status' => $item->getStatus(),
+        ];
     }
 }
