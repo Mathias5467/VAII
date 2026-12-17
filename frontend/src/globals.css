@@ -50,6 +50,17 @@ a {
   display: none;
 }
 
+.menu-overlay {
+  display: none;
+}
+
+.menu-close {
+  display: none;
+  margin-left: auto;
+  font-size: 18px;
+  cursor: pointer;
+}
+
 .app {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -285,6 +296,21 @@ a {
   color: var(--color-danger);
 }
 
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+}
+
+.topbar label {
+  font-size: 18px;
+  cursor: pointer;
+}
+
 @media (max-width: 900px) {
   .app {
     grid-template-columns: 1fr;
@@ -301,6 +327,18 @@ a {
 
   .menu-check:checked ~ .app .sidebar {
     transform: none;
+  }
+
+  .menu-check:checked ~ .app .menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgb(0 0 0 / 0.4);
+  }
+
+  .menu-close {
+    display: block;
   }
 
   .topbar {

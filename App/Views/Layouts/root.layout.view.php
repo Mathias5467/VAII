@@ -1,13 +1,30 @@
 <?php
 /** @var string $contentHTML */
 /** @var \Framework\Auth\AppUser $user */
-$isLogged = $user->isLoggedIn();
-$isAdmin = $isLogged && $user->hasRole('admin');
-$isTechnik = $isLogged && $user->hasRole('technik');
+/** @var \Framework\Support\LinkGenerator $link */
+
 if (!headers_sent()) {
     header('Cache-Control: no-store, no-cache, must-revalidate');
     header('Pragma: no-cache');
 }
+
+$isLogged = $user->isLoggedIn();
+$role = $isLogged ? $user->getRole() : null;
+$current = strtolower($_GET['c'] ?? 'home');
+
+$initials = '';
+if ($isLogged) {
+    foreach (explode(' ', $user->getName()) as $part) {
+        $initials .= mb_substr($part, 0, 1);
+    }
+    $initials = mb_strtoupper(mb_substr($initials, 0, 2));
+}
+
+$menu = [
+    ['c' => 'home', 'label' => 'Dashboard', 'icon' => 'fa-table-cells-large', 'roles' => ['admin', 'technik', 'sofer']],
+    ['c' => 'equipment', 'label' => 'Technika', 'icon' => 'fa-microphone-lines', 'roles' => ['admin', 'technik']],
+    ['c' => 'box', 'label' => 'Boxy', 'icon' => 'fa-box-archive', 'roles' => ['admin', 'technik', 'sofer']],
+];
 ?>
 <!DOCTYPE html>
 <html lang="sk">
@@ -15,87 +32,68 @@ if (!headers_sent()) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SonusBox</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="css/styl.css">
+    <link rel="stylesheet" href="<?= $link->asset('build/app.css') ?>">
+    <script type="module" src="<?= $link->asset('build/app.js') ?>"></script>
 </head>
 <body>
+<input type="checkbox" id="menu-toggle" class="menu-check">
 
-  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle-check">
-  <label for="sidebar-toggle" class="sidebar-overlay"></label>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark"><i class="fa-solid fa-sliders"></i></span>
+            SonusBox
+            <label for="menu-toggle" class="menu-close " aria-label="Zavrieť menu">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+        </div>
 
-  <div class="app-container">
-
-    <header class="app-header">
-      <div class="brand-wrapper">
-        <label for="sidebar-toggle" class="hamburger-btn" aria-label="Otvoriť menu">
-          <i class="fa-solid fa-bars"></i>
-        </label>
-        <div class="brand">SonusBox</div>
-      </div>
-
-      <div class="header-search">
-        <input type="text" placeholder="Hľadať...">
-      </div>
-
-      <div class="header-user">
-        <button class="btn-icon" aria-label="Upozornenia">
-          <i class="fa-regular fa-bell"></i>
-        </button>
         <?php if ($isLogged): ?>
-          <div class="user-badge"><?= htmlspecialchars($user->getName()) ?> (<?= htmlspecialchars($user->getRoleLabel()) ?>)</div>
-        <?php else: ?>
-          <a href="?c=auth&a=login" class="btn-primary">Prihlásiť sa</a>
+            <div class="user-card">
+                <span class="avatar"><?= htmlspecialchars($initials) ?></span>
+                <div>
+                    <strong><?= htmlspecialchars($user->getName()) ?></strong>
+                    <small><?= htmlspecialchars($user->getRoleLabel()) ?></small>
+                </div>
+            </div>
         <?php endif; ?>
-      </div>
-    </header>
 
-    <aside class="app-sidebar">
-      <nav class="nav-group">
-        <label for="sidebar-toggle" class="sidebar-close-btn" aria-label="Zatvoriť menu">
-          <i class="fa-solid fa-xmark"></i>
-        </label>
+        <nav class="sidebar-nav">
+            <?php foreach ($menu as $item): ?>
+                <?php if (in_array($role, $item['roles'], true)): ?>
+                    <a href="?c=<?= $item['c'] ?>" class="nav-link <?= $current === $item['c'] ? 'is-active' : '' ?>">
+                        <i class="fa-solid <?= $item['icon'] ?>"></i> <?= $item['label'] ?>
+                    </a>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </nav>
 
-        <a href="?c=home" class="nav-link <?= (!isset($_GET['a']) || $_GET['a'] == 'index') ? 'active' : '' ?>">
-            <i class="fa-solid fa-table-cells-large"></i> Dashboard
-        </a>
-        <?php if ($isAdmin || $isTechnik): ?>
-        <a href="?c=equipment" class="nav-link <?= (isset($_GET['c']) && $_GET['c'] == 'equipment') ? 'active' : '' ?>">
-            <i class="fa-solid fa-microphone-lines"></i> Technika
-        </a>
-        <?php endif; ?>
-        <?php if ($isLogged): ?>
-        <a href="?c=box" class="nav-link <?= (isset($_GET['c']) && $_GET['c'] == 'box') ? 'active' : '' ?>">
-            <i class="fa-solid fa-box-archive"></i> Boxy
-        </a>
-        <a href="#" class="nav-link"><i class="fa-solid fa-truck"></i> Vozidlá</a>
-        <a href="#" class="nav-link"><i class="fa-solid fa-screwdriver-wrench"></i> Servis</a>
-        <?php endif; ?>
-        <?php if ($isAdmin): ?>
-
-        <div class="nav-divider"></div>
-
-        <a href="#" class="nav-link"><i class="fa-solid fa-tags"></i> Kategórie</a>
-        <a href="#" class="nav-link"><i class="fa-solid fa-users"></i> Používatelia</a>
-        <?php endif; ?>
-      </nav>
-
-      <div class="nav-group">
-        <?php if ($isLogged): ?>
-        <a href="?c=auth&a=logout" class="nav-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Odhlásiť sa</a>
-        <?php else: ?>
-        <a href="?c=auth&a=login" class="nav-link"><i class="fa-solid fa-arrow-right-to-bracket"></i> Prihlásiť sa</a>
-        <?php endif; ?>
-      </div>
+        <div class="sidebar-footer">
+            <?php if ($isLogged): ?>
+                <a href="?c=auth&a=logout" class="nav-link">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Odhlásiť sa
+                </a>
+            <?php else: ?>
+                <a href="?c=auth&a=login" class="nav-link">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Prihlásiť sa
+                </a>
+            <?php endif; ?>
+        </div>
     </aside>
 
-    <main class="app-main">
-        <?= $contentHTML ?>
-    </main>
-
-    <footer class="app-footer">
-      &copy; 2025 SonusBox | v1.0.0
-    </footer>
-
-  </div>
+    <div>
+        <header class="topbar">
+            <label for="menu-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></label>
+            SonusBox
+        </header>
+        <main class="main">
+            <?= $contentHTML ?>
+        </main>
+    </div>
+</div>
 </body>
 </html>
