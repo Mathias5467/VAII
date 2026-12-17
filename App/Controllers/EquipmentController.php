@@ -45,13 +45,8 @@ class EquipmentController extends BaseController
 
     public function edit(Request $request): Response
     {
-        $id = $_GET['id'] ?? null;
-        $equipment = $id ? Equipment::getOne($id) : null;
-        if ($equipment === null) {
-            throw new HttpException(404);
-        }
         return $this->html([
-            'equipment' => $equipment,
+            'equipment' => $this->findEquipment($request->get('id')),
             'categories' => Category::getAll(),
             'boxes' => Box::getAll()
         ], 'form');
@@ -63,35 +58,33 @@ class EquipmentController extends BaseController
             throw new HttpException(405);
         }
 
-        $id = $_POST['id'] ?? null;
+        $id = $request->post('id');
         $isAdmin = $this->user->hasRole(User::ROLE_ADMIN);
 
         if (!$id && !$isAdmin) {
             throw new HttpException(403);
         }
 
-        $equipment = ($id) ? Equipment::getOne($id) : new Equipment();
-        if ($equipment === null) {
-            throw new HttpException(404);
-        }
+        $equipment = $id ? $this->findEquipment($id) : new Equipment();
 
-        $status = $_POST['status'] ?? '';
+        $status = (string)$request->post('status');
         if (!in_array($status, Equipment::STATUSES, true)) {
             throw new HttpException(400, 'Neplatný stav zariadenia.');
         }
         $equipment->setStatus($status);
 
         if ($isAdmin) {
-            $equipment->setSerialNumber($_POST['serial_number'] ?? '');
-            $equipment->setName($_POST['name'] ?? '');
-            $category = Category::getOne((int)($_POST['category_id'] ?? 0));
+            $equipment->setSerialNumber(trim((string)$request->post('serial_number')));
+            $equipment->setName(trim((string)$request->post('name')));
+
+            $category = Category::getOne((int)$request->post('category_id'));
             if ($category === null) {
                 throw new HttpException(400, 'Neplatná kategória.');
             }
             $equipment->setCategoryId($category->getId());
 
-            $box_id = $_POST['box_id'] ?? '';
-            $equipment->setBoxId($box_id === '' ? null : (int)$box_id);
+            $boxId = $request->post('box_id');
+            $equipment->setBoxId($boxId === null || $boxId === '' ? null : (int)$boxId);
         }
 
         $equipment->save();
@@ -100,13 +93,17 @@ class EquipmentController extends BaseController
 
     public function delete(Request $request): Response
     {
-        $id = $_GET['id'] ?? null;
-        $equipment = Equipment::getOne($id);
-
-        if ($equipment) {
-            $equipment->delete();
-        }
+        $this->findEquipment($request->get('id'))->delete();
 
         return $this->redirect('?c=equipment');
+    }
+
+    private function findEquipment(mixed $id): Equipment
+    {
+        $equipment = $id ? Equipment::getOne($id) : null;
+        if ($equipment === null) {
+            throw new HttpException(404);
+        }
+        return $equipment;
     }
 }

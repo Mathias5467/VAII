@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\Models\Box;
 use App\Models\User;
 use Framework\Core\BaseController;
+use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 
@@ -33,17 +34,20 @@ class BoxController extends BaseController
 
     public function edit(Request $request): Response
     {
-        $id = $_GET['id'] ?? null;
-        return $this->html(['box' => Box::getOne($id)], 'form');
+        return $this->html(['box' => $this->findBox($request->get('id'))], 'form');
     }
 
     public function store(Request $request): Response
     {
-        $id = $_POST['id'] ?? null;
-        $box = $id ? Box::getOne($id) : new Box();
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
 
-        $box->setCode($_POST['code'] ?? '');
-        $box->setDescription($_POST['description'] ?? '');
+        $id = $request->post('id');
+        $box = $id ? $this->findBox($id) : new Box();
+
+        $box->setCode(trim((string)$request->post('code')));
+        $box->setDescription(trim((string)$request->post('description')));
         $box->save();
 
         return $this->redirect('?c=box');
@@ -51,10 +55,17 @@ class BoxController extends BaseController
 
     public function delete(Request $request): Response
     {
-        $id = $_GET['id'] ?? null;
-        $box = Box::getOne($id);
-        if ($box) $box->delete();
+        $this->findBox($request->get('id'))->delete();
 
         return $this->redirect('?c=box');
+    }
+
+    private function findBox(mixed $id): Box
+    {
+        $box = $id ? Box::getOne($id) : null;
+        if ($box === null) {
+            throw new HttpException(404);
+        }
+        return $box;
     }
 }
