@@ -188,9 +188,9 @@ function fillSelect(select, values) {
 }
 
 function badgeClassFor(status) {
-    if (status === 'V servise') return 'badge-warning';
+    if (status === 'V servise') return 'badge-warn';
     if (status === 'Poškodená') return 'badge-danger';
-    return 'badge-success';
+    return 'badge-ok';
 }
 
 
