@@ -68,8 +68,11 @@ $statusBadge = [
                         <div class="flex gap-3">
                             <a href="?c=equipment&a=edit&id=<?= $item->getId() ?>" class="link-action">Upraviť</a>
                             <?php if ($isAdmin): ?>
-                                <a href="?c=equipment&a=delete&id=<?= $item->getId() ?>" class="link-danger"
-                                   onclick="return confirm('Naozaj chcete zmazať toto zariadenie?')">Zmazať</a>
+                                <form action="?c=equipment&a=delete" method="post"
+                                      onsubmit="return confirm('Naozaj chcete zmazať toto zariadenie?')">
+                                    <input type="hidden" name="id" value="<?= $item->getId() ?>">
+                                    <button type="submit" class="link-danger cursor-pointer">Zmazať</button>
+                                </form>
                             <?php endif; ?>
                         </div>
                     </td>

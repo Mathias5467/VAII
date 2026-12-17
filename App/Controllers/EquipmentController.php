@@ -93,7 +93,11 @@ class EquipmentController extends BaseController
 
     public function delete(Request $request): Response
     {
-        $this->findEquipment($request->get('id'))->delete();
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
+        $this->findEquipment($request->post('id'))->delete();
 
         return $this->redirect('?c=equipment');
     }

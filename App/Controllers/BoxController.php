@@ -55,7 +55,11 @@ class BoxController extends BaseController
 
     public function delete(Request $request): Response
     {
-        $this->findBox($request->get('id'))->delete();
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
+        $this->findBox($request->post('id'))->delete();
 
         return $this->redirect('?c=box');
     }

@@ -45,8 +45,11 @@ $isAdmin = $user->hasRole('admin');
                         <td data-label="Akcie">
                             <div class="flex gap-3">
                                 <a href="?c=box&a=edit&id=<?= $box->getId() ?>" class="link-action">Upraviť</a>
-                                <a href="?c=box&a=delete&id=<?= $box->getId() ?>" class="link-danger"
-                                   onclick="return confirm('Naozaj chcete zmazať tento box?')">Zmazať</a>
+                                <form action="?c=box&a=delete" method="post"
+                                      onsubmit="return confirm('Naozaj chcete zmazať tento box?')">
+                                    <input type="hidden" name="id" value="<?= $box->getId() ?>">
+                                    <button type="submit" class="link-danger cursor-pointer">Zmazať</button>
+                                </form>
                             </div>
                         </td>
                     <?php endif; ?>
