@@ -33,7 +33,8 @@ class EquipmentController extends BaseController
     public function index(Request $request): Response
     {
         return $this->html([
-            'equipment' => Equipment::getAll()
+            'categories' => Category::getAll(null, [], 'name'),
+            'boxes' => Box::getAll(),
         ]);
     }
 

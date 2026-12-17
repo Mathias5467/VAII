@@ -1,15 +1,13 @@
 import { createRoot } from 'react-dom/client'
 import './globals.css'
+import EquipmentTable from './EquipmentTable'
 
-function Hello() {
-  return <p className="font-display text-ink">React funguje</p>
-}
-
-const components = { Hello }
+const components = { EquipmentTable }
 
 document.querySelectorAll('[data-react]').forEach((el) => {
   const Component = components[el.dataset.react]
   if (Component) {
-    createRoot(el).render(<Component />)
+    const config = JSON.parse(el.dataset.config ?? '{}')
+    createRoot(el).render(<Component config={config}/>)
   }
 })
