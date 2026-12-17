@@ -1,69 +1,73 @@
 <?php
-    /** @var \App\Models\Equipment|null $equipment */
-    /** @var \App\Models\Box[] $boxes */
-    /** @var \Framework\Auth\AppUser $user */
-    $equipment = $equipment ?? null;
-    $readonly = $user->hasRole('admin') ? '' : 'disabled';
+/** @var \App\Models\Equipment|null $equipment */
+/** @var \App\Models\Box[] $boxes */
+/** @var \Framework\Auth\AppUser $user */
+
+$equipment = $equipment ?? null;
+$readonly = $user->hasRole('admin') ? '' : 'disabled';
+$categories = ['Mikrofóny', 'Mixpulty', 'Kabeláž'];
+$statuses = ['Dostupná', 'V servise', 'Poškodená'];
 ?>
 
-<nav class="breadcrumb">Domov &gt; Technika &gt; <?= $equipment ? 'Úprava' : 'Pridanie' ?></nav>
-
-<div class="page-header">
+<div class="page-head">
     <h1 class="page-title"><?= $equipment ? 'Upraviť zariadenie' : 'Nové zariadenie' ?></h1>
 </div>
 
-<div class="filter-card" style="max-width: 600px; display: block;">
+<div class="card max-w-xl">
     <form action="?c=equipment&a=store" method="post">
-        
         <?php if ($equipment): ?>
             <input type="hidden" name="id" value="<?= $equipment->getId() ?>">
         <?php endif; ?>
 
-        <div style="margin-bottom: 1rem;">
-            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Sériové číslo (SN):</label>
-            <input type="text" name="serial_number" required <?= $readonly ?> style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;" 
+        <div class="field">
+            <label for="serial_number">Sériové číslo</label>
+            <input id="serial_number" type="text" name="serial_number" required <?= $readonly ?>
                    value="<?= $equipment ? htmlspecialchars($equipment->getSerialNumber()) : '' ?>">
         </div>
 
-        <div style="margin-bottom: 1rem;">
-            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Názov zariadenia:</label>
-            <input type="text" name="name" required <?= $readonly ?> style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;"
+        <div class="field">
+            <label for="name">Názov zariadenia</label>
+            <input id="name" type="text" name="name" required <?= $readonly ?>
                    value="<?= $equipment ? htmlspecialchars($equipment->getName()) : '' ?>">
         </div>
 
-        <div style="margin-bottom: 1rem;">
-            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Kategória:</label>
-            <select name="category" <?= $readonly ?> style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;">
-                <option value="Mikrofóny" <?= ($equipment && $equipment->getCategory() == 'Mikrofóny') ? 'selected' : '' ?>>Mikrofóny</option>
-                <option value="Mixpulty" <?= ($equipment && $equipment->getCategory() == 'Mixpulty') ? 'selected' : '' ?>>Mixpulty</option>
-                <option value="Kabeláž" <?= ($equipment && $equipment->getCategory() == 'Kabeláž') ? 'selected' : '' ?>>Kabeláž</option>
-            </select>
-        </div>
-
-        <div style="margin-bottom: 1rem;">
-            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Umiestnenie (Box):</label>
-            <select name="box_id" <?= $readonly ?> style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;">
-                <option value="">-- Sklad (Bez boxu) --</option>
-                <?php foreach ($boxes as $b): ?>
-                    <option value="<?= $b->getId() ?>" <?= ($equipment && $equipment->getBoxId() == $b->getId()) ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($b->getCode() . ' - ' . $b->getDescription()) ?>
+        <div class="field">
+            <label for="category">Kategória</label>
+            <select id="category" name="category" <?= $readonly ?>>
+                <?php foreach ($categories as $category): ?>
+                    <option value="<?= $category ?>" <?= $equipment && $equipment->getCategory() === $category ? 'selected' : '' ?>>
+                        <?= $category ?>
                     </option>
                 <?php endforeach; ?>
             </select>
         </div>
 
-        <div style="margin-bottom: 1.5rem;">
-            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Stav:</label>
-            <select name="status" style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;">
-                <option value="Dostupná" <?= ($equipment && $equipment->getStatus() == 'Dostupná') ? 'selected' : '' ?>>Dostupná</option>
-                <option value="V servise" <?= ($equipment && $equipment->getStatus() == 'V servise') ? 'selected' : '' ?>>V servise</option>
-                <option value="Poškodená" <?= ($equipment && $equipment->getStatus() == 'Poškodená') ? 'selected' : '' ?>>Poškodená</option>
+        <div class="field">
+            <label for="box_id">Umiestnenie</label>
+            <select id="box_id" name="box_id" <?= $readonly ?>>
+                <option value="">Sklad (bez boxu)</option>
+                <?php foreach ($boxes as $box): ?>
+                    <option value="<?= $box->getId() ?>" <?= $equipment && $equipment->getBoxId() === $box->getId() ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($box->getCode() . ' – ' . $box->getDescription()) ?>
+                    </option>
+                <?php endforeach; ?>
             </select>
         </div>
 
-        <div style="display:flex; gap:1rem;">
-            <button type="submit" class="btn-primary">Uložiť zariadenie</button>
-            <a href="?c=equipment" class="btn-outline" style="text-decoration:none; display:inline-flex; align-items:center;">Zrušiť</a>
+        <div class="field">
+            <label for="status">Stav</label>
+            <select id="status" name="status">
+                <?php foreach ($statuses as $status): ?>
+                    <option value="<?= $status ?>" <?= $equipment && $equipment->getStatus() === $status ? 'selected' : '' ?>>
+                        <?= $status ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+
+        <div class="flex gap-3">
+            <button type="submit" class="btn btn-primary">Uložiť zariadenie</button>
+            <a href="?c=equipment" class="btn">Zrušiť</a>
         </div>
     </form>
 </div>
