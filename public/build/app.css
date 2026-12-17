@@ -30,6 +30,7 @@
     --font-mono: "JetBrains Mono", monospace;
     --spacing: .25rem;
     --container-sm: 24rem;
+    --container-lg: 32rem;
     --container-xl: 36rem;
     --text-xs: .75rem;
     --text-xs--line-height: calc(1 / .75);
@@ -731,6 +732,10 @@
     width: 100%;
   }
 
+  .max-w-lg {
+    max-width: var(--container-lg);
+  }
+
   .max-w-sm {
     max-width: var(--container-sm);
   }
@@ -743,6 +748,10 @@
     cursor: pointer;
   }
 
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+
   .place-items-center {
     place-items: center;
   }
@@ -753,6 +762,10 @@
 
   .justify-center {
     justify-content: center;
+  }
+
+  .gap-1 {
+    gap: var(--spacing);
   }
 
   .gap-2 {

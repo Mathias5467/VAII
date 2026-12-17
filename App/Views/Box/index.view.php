@@ -1,52 +1,60 @@
 <?php
 /** @var \App\Models\Box[] $boxes */
 /** @var \Framework\Auth\AppUser $user */
+
 $isAdmin = $user->hasRole('admin');
 ?>
 
-<div class="page-header">
-    <h1 class="page-title">Správa prepravných boxov</h1>
+<div class="page-head">
+    <h1 class="page-title">Boxy</h1>
     <?php if ($isAdmin): ?>
-    <a href="?c=box&a=create" class="btn-primary"><i class="fa-solid fa-plus"></i> Nový box</a>
+        <a href="?c=box&a=create" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i> Nový box
+        </a>
     <?php endif; ?>
 </div>
 
-<div class="table-responsive">
+<div class="card overflow-x-auto p-0">
     <table class="data-table">
         <thead>
-        <tr>
-            <th>Kód</th>
-            <th>Popis</th>
-            <th>Obsah (Technika v boxe)</th>
-            <?php if ($isAdmin): ?><th>Akcie</th><?php endif; ?>
-        </tr>
+            <tr>
+                <th>Kód</th>
+                <th>Popis</th>
+                <th>Obsah</th>
+                <?php if ($isAdmin): ?><th>Akcie</th><?php endif; ?>
+            </tr>
         </thead>
         <tbody>
-        <?php foreach ($boxes as $box): ?>
-            <tr>
-                <td><strong><?= htmlspecialchars($box->getCode()) ?></strong></td>
-                <td><?= htmlspecialchars($box->getDescription()) ?></td>
-                <td>
-                    <?php
-                    $items = $box->getEquipment();
-                    if(empty($items)) echo '<span style="color:#94a3b8;">Prázdny</span>';
-                    else {
-                        foreach($items as $item) {
-                            echo '<span class="badge badge-success" style="margin:2px;">' . htmlspecialchars($item->getName()) . '</span> ';
-                        }
-                    }
-                    ?>
-                </td>
-                <?php if ($isAdmin): ?>
-                <td>
-                    <div class="actions-cell">
-                        <a href="?c=box&a=edit&id=<?= $box->getId() ?>" class="btn-action"><i class="fa-solid fa-pen"></i></a>
-                        <a href="?c=box&a=delete&id=<?= $box->getId() ?>" class="btn-action" style="color: #991b1b;" onclick="return confirm('Zmazať?')"><i class="fa-solid fa-trash"></i></a>
-                    </div>
-                </td>
-                <?php endif; ?>
-            </tr>
-        <?php endforeach; ?>
+            <?php foreach ($boxes as $box): ?>
+                <?php $items = $box->getEquipment(); ?>
+                <tr>
+                    <td data-label="Kód" class="font-mono font-semibold"><?= htmlspecialchars($box->getCode()) ?></td>
+                    <td data-label="Popis"><?= htmlspecialchars($box->getDescription()) ?></td>
+                    <td data-label="Obsah">
+                        <?php if (empty($items)): ?>
+                            <span class="text-muted">Prázdny</span>
+                        <?php else: ?>
+                            <div class="flex flex-wrap gap-1">
+                                <?php foreach ($items as $item): ?>
+                                    <span class="rounded bg-page px-2 py-0.5 text-xs"><?= htmlspecialchars($item->getName()) ?></span>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    </td>
+                    <?php if ($isAdmin): ?>
+                        <td data-label="Akcie">
+                            <div class="flex gap-3">
+                                <a href="?c=box&a=edit&id=<?= $box->getId() ?>" class="link-action">Upraviť</a>
+                                <a href="?c=box&a=delete&id=<?= $box->getId() ?>" class="link-danger"
+                                   onclick="return confirm('Naozaj chcete zmazať tento box?')">Zmazať</a>
+                            </div>
+                        </td>
+                    <?php endif; ?>
+                </tr>
+            <?php endforeach; ?>
+            <?php if (empty($boxes)): ?>
+                <tr><td colspan="<?= $isAdmin ? 4 : 3 ?>" class="text-center text-muted">Zatiaľ žiadne boxy.</td></tr>
+            <?php endif; ?>
         </tbody>
     </table>
 </div>

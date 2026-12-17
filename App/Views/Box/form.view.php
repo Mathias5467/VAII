@@ -1,25 +1,34 @@
-<?php /** @var \App\Models\Box|null $box */ $box = $box ?? null; ?>
-<div class="page-header">
-    <h1 class="page-title"><?= $box ? 'Úprava boxu' : 'Nový box' ?></h1>
+<?php
+/** @var \App\Models\Box|null $box */
+
+$box = $box ?? null;
+?>
+
+<div class="page-head">
+    <h1 class="page-title"><?= $box ? 'Upraviť box' : 'Nový box' ?></h1>
 </div>
 
-<div class="filter-card" style="max-width: 500px;">
+<div class="card max-w-lg">
     <form action="?c=box&a=store" method="post">
-        <?php if ($box): ?><input type="hidden" name="id" value="<?= $box->getId() ?>"><?php endif; ?>
+        <?php if ($box): ?>
+            <input type="hidden" name="id" value="<?= $box->getId() ?>">
+        <?php endif; ?>
 
-        <div style="margin-bottom: 1rem;">
-            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Kód (napr. BOX-A1):</label>
-            <input type="text" name="code" required style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;" value="<?= $box ? htmlspecialchars($box->getCode()) : '' ?>">
+        <div class="field">
+            <label for="code">Kód (napr. BOX-A1)</label>
+            <input id="code" type="text" name="code" required
+                   value="<?= $box ? htmlspecialchars($box->getCode()) : '' ?>">
         </div>
 
-        <div style="margin-bottom: 1.5rem;">
-            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Popis:</label>
-            <input type="text" name="description" required style="width:100%; padding:0.6rem; border-radius:6px; border:1px solid #cbd5e1;" value="<?= $box ? htmlspecialchars($box->getDescription()) : '' ?>">
+        <div class="field">
+            <label for="description">Popis</label>
+            <input id="description" type="text" name="description" required
+                   value="<?= $box ? htmlspecialchars($box->getDescription()) : '' ?>">
         </div>
 
-        <div style="display:flex; gap:1rem;">
-            <button type="submit" class="btn-primary">Uložiť</button>
-            <a href="?c=box" class="btn-outline" style="text-decoration:none;">Zrušiť</a>
+        <div class="flex gap-3">
+            <button type="submit" class="btn btn-primary">Uložiť box</button>
+            <a href="?c=box" class="btn">Zrušiť</a>
         </div>
     </form>
 </div>
