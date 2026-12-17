@@ -1,7 +1,7 @@
-export async function getJson(url, signal) {
+async function request(url, options = {}) {
   const response = await fetch(url, {
-    headers: { Accept: 'application/json' },
-    signal,
+    ...options,
+    headers: { Accept: 'application/json', ...options.headers },
   })
 
   if (response.redirected) {
@@ -16,3 +16,12 @@ export async function getJson(url, signal) {
 
   return response.json()
 }
+
+export const getJson = (url, signal) => request(url, { signal })
+
+export const postJson = (url, body) =>
+  request(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })

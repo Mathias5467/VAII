@@ -24,7 +24,7 @@ class EquipmentController extends BaseController
             return true;
         }
         if ($this->user->hasRole(User::ROLE_TECHNIK)) {
-            return in_array($action, ['index', 'edit', 'store', 'list'], true);
+            return in_array($action, ['index', 'edit', 'store', 'list', 'changeStatus'], true);
         }
 
         return false;
@@ -66,7 +66,9 @@ class EquipmentController extends BaseController
         $equipment = $id ? $this->findEquipment($id) : null;
 
         if (!$isAdmin) {
-            return $this->saveStatus($equipment, (string)$request->post('status'));
+            $this->updateStatus($equipment, (string)$request->post('status'));
+
+            return $this->redirect('?c=equipment');
         }
 
         $values = [
@@ -121,6 +123,28 @@ class EquipmentController extends BaseController
             'page' => $page,
             'pages' => $pages,
         ]);
+    }
+
+    public function changeStatus(Request $request): Response
+    {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
+        try {
+            $data = $request->json();
+        } catch (\JsonException) {
+            throw new HttpException(400, 'Neplatný JSON.');
+        }
+
+        if (!is_object($data)) {
+            throw new HttpException(400, 'Neplatná požiadavka.');
+        }
+
+        $equipment = $this->findEquipment((int)($data->id ?? 0));
+        $this->updateStatus($equipment, (string)($data->status ?? ''));
+
+        return $this->json($this->toArray($equipment));
     }
 
     private function findEquipment(mixed $id): Equipment
@@ -224,5 +248,15 @@ class EquipmentController extends BaseController
             'box' => $item->getBoxObj()?->getCode() ?? 'Sklad',
             'status' => $item->getStatus(),
         ];
+    }
+
+    private function updateStatus(Equipment $equipment, string $status): void
+    {
+        if (!in_array($status, Equipment::STATUSES, true)) {
+            throw new HttpException(400, 'Neplatný stav zariadenia.');
+        }
+
+        $equipment->setStatus($status);
+        $equipment->save();
     }
 }
