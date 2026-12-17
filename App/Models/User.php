@@ -15,6 +15,9 @@ class User extends Model
     protected string $password_hash;
     protected string $name;
     protected string $role;
+    protected string $email;
+    protected int $is_active = 1;
+    protected ?string $created_at = null;
 
     public function getId(): int { return $this->id; }
 
@@ -38,4 +41,13 @@ class User extends Model
         $users = self::getAll('username = ?', [$username]);
         return $users[0] ?? null;
     }
+
+    public function getEmail(): string { return $this->email; }
+    public function setEmail(string $email): void { $this->email = $email; }
+
+    public function isActive(): bool { return $this->is_active === 1; }
+    public function setActive(bool $active): void { $this->is_active = $active ? 1 : 0; }
+
+    public function getCreatedAt(): ?string { return $this->created_at; }
+    public function setCreatedAt(string $created_at): void { $this->created_at = $created_at; }
 }
