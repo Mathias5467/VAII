@@ -91,7 +91,7 @@ a {
   display: grid;
   place-items: center;
   width: 26px;
-  height: 20px;
+  height: 26px;
   border-radius: 4px;
   background: var(--color-accent);
   color: var(--color-ink);
@@ -329,7 +329,7 @@ a {
     transform: none;
   }
 
-  .menu-check:checked ~ .app .menu-overlay {
+.menu-check:checked ~ .app .menu-overlay {
     display: block;
     position: fixed;
     inset: 0;
