@@ -5,6 +5,7 @@
 /** @var \App\Models\Category[] $categories */
 /** @var \App\Models\Box[] $boxes */
 /** @var \Framework\Auth\AppUser $user */
+/** @var \App\Models\EquipmentPhoto[] $photos */
 
 $equipment = $equipment ?? null;
 $readonly = $user->hasRole('admin') ? '' : 'disabled';
@@ -82,3 +83,51 @@ $error = fn (string $field): string => isset($errors[$field])
         </div>
     </form>
 </div>
+
+
+<?php if ($equipment): ?>
+    <div class="card mt-6 max-w-3xl">
+        <h2 class="mb-4 text-lg font-bold">Fotografie</h2>
+
+        <?php if (empty($photos)): ?>
+            <p class="mb-4 text-muted">Zatiaľ žiadne fotografie.</p>
+        <?php else: ?>
+            <div class="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+                <?php foreach ($photos as $photo): ?>
+                    <figure>
+                        <a href="?c=equipment&a=photo&id=<?= $photo->getId() ?>" target="_blank" rel="noopener">
+                            <img src="?c=equipment&a=photo&id=<?= $photo->getId() ?>" loading="lazy"
+                                 alt="<?= htmlspecialchars($photo->getCaption() ?? 'Fotografia zariadenia') ?>"
+                                 class="h-32 w-full rounded-md border border-line object-cover">
+                        </a>
+                        <figcaption class="mt-1 flex items-center justify-between gap-2 text-xs text-muted">
+                            <span><?= htmlspecialchars($photo->getCaption() ?? '') ?></span>
+                            <?php if ($user->hasRole('admin')): ?>
+                                <form action="?c=equipment&a=deletePhoto" method="post"
+                                      onsubmit="return confirm('Naozaj chcete zmazať túto fotografiu?')">
+                                    <input type="hidden" name="id" value="<?= $photo->getId() ?>">
+                                    <button type="submit" class="link-danger cursor-pointer">Zmazať</button>
+                                </form>
+                            <?php endif; ?>
+                        </figcaption>
+                    </figure>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
+
+        <form action="?c=equipment&a=uploadPhoto&id=<?= $equipment->getId() ?>" method="post" enctype="multipart/form-data">
+            <div class="field">
+                <label for="photo">Nahrať fotografiu (JPG, PNG alebo WEBP, najviac 2 MB)</label>
+                <input id="photo" type="file" name="photo" required accept="image/jpeg,image/png,image/webp">
+                <?= $error('photo') ?>
+            </div>
+
+            <div class="field">
+                <label for="caption">Popis (nepovinný)</label>
+                <input id="caption" type="text" name="caption" maxlength="255">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Nahrať fotografiu</button>
+        </form>
+    </div>
+<?php endif; ?>

@@ -12,6 +12,10 @@ use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 use Framework\Http\Responses\ViewResponse;
+use App\Models\EquipmentPhoto;
+use App\Support\FileResponse;
+use App\Support\PhotoStorage;
+use Framework\Http\UploadedFile;
 
 class EquipmentController extends BaseController
 {
@@ -32,7 +36,7 @@ class EquipmentController extends BaseController
             return true;
         }
         if ($this->user->hasRole(User::ROLE_TECHNIK)) {
-            return in_array($action, ['index', 'edit', 'store', 'list', 'changeStatus'], true);
+            return in_array($action, ['index', 'edit', 'store', 'list', 'changeStatus', 'photo', 'uploadPhoto'], true);
         }
 
         return false;
@@ -109,7 +113,13 @@ class EquipmentController extends BaseController
             throw new HttpException(405);
         }
 
-        $this->findEquipment($request->post('id'))->delete();
+        $equipment = $this->findEquipment($request->post('id'));
+
+        foreach ($equipment->getPhotos() as $photo) {
+            PhotoStorage::delete($photo->getFileName());
+        }
+
+        $equipment->delete();
 
         return $this->redirect('?c=equipment');
     }
@@ -155,6 +165,68 @@ class EquipmentController extends BaseController
         return $this->json($this->toArray($equipment));
     }
 
+    public function photo(Request $request): Response
+    {
+        $photo = EquipmentPhoto::getOne((int)$request->get('id'));
+        if ($photo === null || !is_file(PhotoStorage::path($photo->getFileName()))) {
+            throw new HttpException(404);
+        }
+
+        return new FileResponse(
+            PhotoStorage::path($photo->getFileName()),
+            PhotoStorage::mimeOf($photo->getFileName())
+        );
+    }
+
+    public function uploadPhoto(Request $request): Response
+    {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
+        $equipment = $this->findEquipment($request->get('id'));
+        $file = $request->file('photo');
+        $file = $file instanceof UploadedFile ? $file : null;
+        $caption = trim((string)$request->post('caption'));
+
+        $error = PhotoStorage::validate($file);
+        if ($error === null && mb_strlen($caption) > 255) {
+            $error = 'Popis môže mať najviac 255 znakov.';
+        }
+
+        if ($error !== null) {
+            return $this->form($equipment, $this->valuesOf($equipment), ['photo' => $error])->setStatusCode(422);
+        }
+
+        $photo = new EquipmentPhoto();
+        $photo->setEquipmentId($equipment->getId());
+        $photo->setFileName(PhotoStorage::save($file));
+        $photo->setCaption($caption === '' ? null : $caption);
+        $photo->setUploadedBy($this->user->getId());
+        $photo->setUploadedAt(date('Y-m-d H:i:s'));
+        $photo->save();
+
+        return $this->redirect('?c=equipment&a=edit&id=' . $equipment->getId());
+    }
+
+    public function deletePhoto(Request $request): Response
+    {
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
+
+        $photo = EquipmentPhoto::getOne((int)$request->post('id'));
+        if ($photo === null) {
+            throw new HttpException(404);
+        }
+
+        $equipmentId = $photo->getEquipmentId();
+        PhotoStorage::delete($photo->getFileName());
+        $photo->delete();
+
+        return $this->redirect('?c=equipment&a=edit&id=' . $equipmentId);
+    }
+
     private function findEquipment(mixed $id): Equipment
     {
         $equipment = $id ? Equipment::getOne($id) : null;
@@ -182,6 +254,7 @@ class EquipmentController extends BaseController
             'equipment' => $equipment,
             'values' => $values,
             'errors' => $errors,
+            'photos' => $equipment ? $equipment->getPhotos() : [],
             'categories' => Category::getAll(),
             'boxes' => Box::getAll(),
         ], 'form');
@@ -275,5 +348,5 @@ class EquipmentController extends BaseController
 
         return "$column $direction, id";
     }
-    
+
 }

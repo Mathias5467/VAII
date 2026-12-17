@@ -55,4 +55,9 @@ class Equipment extends Model
 
     public function getAcquiredAt(): ?string { return $this->acquired_at; }
     public function setAcquiredAt(?string $acquired_at): void { $this->acquired_at = $acquired_at; }
+
+    public function getPhotos(): array
+    {
+        return EquipmentPhoto::getAll('equipment_id = ?', [$this->id], 'uploaded_at DESC, id DESC');
+    }
 }
