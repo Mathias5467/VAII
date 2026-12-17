@@ -12,7 +12,7 @@ class DbAuthenticator extends SessionAuthenticator
     protected function authenticate(string $username, string $password): ?IIdentity
     {
         $user = User::findByUsername(trim($username));
-        if ($user !== null && password_verify($password, $user->getPasswordHash())) {
+        if ($user !== null && $user->isActive() && password_verify($password, $user->getPasswordHash())) {
             session_regenerate_id(true);
             return new UserIdentity($user);
         }
