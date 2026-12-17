@@ -10,9 +10,7 @@ class HomeController extends BaseController
 {
     public function authorize(Request $request, string $action): bool
     {
-        if ($action === 'technika') {
-            return $this->user->isLoggedIn();
-        }
+
         return true;
     }
 
@@ -25,11 +23,7 @@ class HomeController extends BaseController
         return $this->html();
     }
 
-    /**
-     * Akcia pre netriviálnu stránku (Evidencia techniky)
-     * URL: ?c=home&a=technika
-     */
-    public function technika(Request $request): Response
+    public function contact(Request $request): Response
     {
         return $this->html();
     }
