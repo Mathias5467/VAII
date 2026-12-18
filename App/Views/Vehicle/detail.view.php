@@ -1,7 +1,14 @@
 <?php
 /** @var \App\Models\Vehicle $vehicle */
+/** @var array $state */
+/** @var \Framework\Auth\AppUser $user */
 
-$boxes = $vehicle->getBoxes();
+$config = [
+    'canManage' => $user->hasRole('admin'),
+    'canChangeStatus' => $user->hasRole('admin') || $user->hasRole('sofer'),
+    'statuses' => \App\Models\Vehicle::STATUSES,
+    'state' => $state,
+];
 ?>
 
 <div class="page-head">
@@ -9,26 +16,6 @@ $boxes = $vehicle->getBoxes();
     <a href="?c=vehicle" class="btn">← Späť na zoznam</a>
 </div>
 
-<div class="card mb-6 max-w-2xl">
-    <p><strong>Stav:</strong> <?= htmlspecialchars($vehicle->getStatus()) ?></p>
-    <p><strong>Kapacita:</strong> <?= count($boxes) ?> / <?= $vehicle->getCapacity() ?> boxov</p>
-    <?php if (count($boxes) > $vehicle->getCapacity()): ?>
-        <p class="alert mt-3">Vozidlo je preťažené.</p>
-    <?php endif; ?>
-</div>
-
-<div class="card max-w-2xl">
-    <h2 class="mb-3 text-lg font-bold">Naložené boxy</h2>
-    <?php if (empty($boxes)): ?>
-        <p class="text-muted">Vozidlo nemá priradené žiadne boxy.</p>
-    <?php else: ?>
-        <ul class="space-y-2">
-            <?php foreach ($boxes as $box): ?>
-                <li>
-                    <span class="font-mono font-semibold"><?= htmlspecialchars($box->getCode()) ?></span>
-                    <span class="text-muted"> - <?= htmlspecialchars($box->getDescription()) ?></span>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
+<div data-react="VehicleBoxes" data-config="<?= htmlspecialchars(json_encode($config, JSON_UNESCAPED_UNICODE)) ?>">
+    <noscript>Na zobrazenie detailu vozidla je potrebný JavaScript.</noscript>
 </div>
