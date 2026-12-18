@@ -106,26 +106,26 @@ Správca skladu (admin):
 - **Vzťahy:** patrí jednému vozidlu a vytvoril ho jeden používateľ.
 
 ## Vzťahy medzi entitami
-- **categories – equipment (1:N):** jedna kategória obsahuje viac kusov techniky, každý kus patrí do jednej kategórie.
-- **boxes – equipment (1:N):** jeden box obsahuje viac kusov techniky, technika môže byť naraz len v jednom boxe (alebo v žiadnom, ak je v sklade).
-- **vehicles – boxes (1:N):** jedno vozidlo prevezie viac boxov, box je naraz priradený maximálne k jednému vozidlu.
-- **equipment – equipment_service (1:N):** jedna technika môže mať viac servisných záznamov.
-- **vehicles – vehicle_service (1:N):** jedno vozidlo môže mať viac servisných záznamov.
-- **equipment – equipment_photos (1:N):** jedna technika môže mať viac fotografií.
-- **users – equipment_service / vehicle_service / equipment_photos (1:N):** používateľ môže vytvoriť viac záznamov a nahrať viac fotografií.
+- **categories - equipment (1:N):** jedna kategória obsahuje viac kusov techniky, každý kus patrí do jednej kategórie.
+- **boxes - equipment (1:N):** jeden box obsahuje viac kusov techniky, technika môže byť naraz len v jednom boxe (alebo v žiadnom, ak je v sklade).
+- **vehicles - boxes (1:N):** jedno vozidlo prevezie viac boxov, box je naraz priradený maximálne k jednému vozidlu.
+- **equipment - equipment_service (1:N):** jedna technika môže mať viac servisných záznamov.
+- **vehicles - vehicle_service (1:N):** jedno vozidlo môže mať viac servisných záznamov.
+- **equipment - equipment_photos (1:N):** jedna technika môže mať viac fotografií.
+- **users - equipment_service / vehicle_service / equipment_photos (1:N):** používateľ môže vytvoriť viac záznamov a nahrať viac fotografií.
 - **Rola:** každý používateľ má práve jednu rolu, uloženú ako stĺpec `role` v tabuľke `users`.
 
 ## Hlavné stránky aplikácie
-- **Landing page** – predstavenie systému, základné informácie a tlačidlo na prihlásenie (verejná).
-- **Prihlásenie** – formulár pre prihlásenie používateľa (asynchrónne, AJAX).
-- **Dashboard** – rýchly prehľad: počet dostupnej techniky, techniky v servise, poškodenej techniky, stav vozidiel.
-- **Zoznam techniky** – tabuľka s vyhľadávaním a filtrovaním podľa stavu a kategórie (AJAX), zmena stavu priamo v tabuľke.
-- **Detail / formulár techniky** – zobrazenie detailu, galéria fotografií, história servisu, pridanie a úprava.
-- **Zoznam boxov a detail boxu** – obsah boxu, jeho priradenie k vozidlu, pridávanie a odoberanie techniky.
-- **Zoznam vozidiel a detail vozidla** – stav vozidla, priradené boxy, servisné záznamy.
-- **Prehľad servisu** – zoznam techniky a vozidiel, ktoré sú aktuálne v servise.
-- **Správa kategórií** – správa kategórií techniky (admin).
-- **Správa používateľov** – zoznam kont, vytváranie, úprava, priraďovanie rolí (admin).
+- **Landing page** - predstavenie systému, základné informácie a tlačidlo na prihlásenie (verejná).
+- **Prihlásenie** - formulár pre prihlásenie používateľa (asynchrónne, AJAX).
+- **Dashboard** - rýchly prehľad: počet dostupnej techniky, techniky v servise, poškodenej techniky, stav vozidiel.
+- **Zoznam techniky** - tabuľka s vyhľadávaním a filtrovaním podľa stavu a kategórie (AJAX), zmena stavu priamo v tabuľke.
+- **Detail / formulár techniky** - zobrazenie detailu, galéria fotografií, história servisu, pridanie a úprava.
+- **Zoznam boxov a detail boxu** - obsah boxu, jeho priradenie k vozidlu, pridávanie a odoberanie techniky.
+- **Zoznam vozidiel a detail vozidla** - stav vozidla, priradené boxy, servisné záznamy.
+- **Prehľad servisu** - zoznam techniky a vozidiel, ktoré sú aktuálne v servise.
+- **Správa kategórií** - správa kategórií techniky (admin).
+- **Správa používateľov** - zoznam kont, vytváranie, úprava, priraďovanie rolí (admin).
 
 ## Rozdelenie funkcionality
 
