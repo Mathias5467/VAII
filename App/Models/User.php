@@ -6,6 +6,12 @@ use Framework\Core\Model;
 
 class User extends Model
 {
+    public const ROLES = [
+        self::ROLE_ADMIN => 'Správca skladu',
+        self::ROLE_TECHNIK => 'Technik',
+        self::ROLE_SOFER => 'Šofér',
+    ];
+    
     public const ROLE_ADMIN = 'admin';
     public const ROLE_TECHNIK = 'technik';
     public const ROLE_SOFER = 'sofer';

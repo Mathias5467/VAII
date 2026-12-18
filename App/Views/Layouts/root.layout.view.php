@@ -23,6 +23,8 @@ $menu = [
     ['c' => 'box', 'label' => 'Boxy', 'icon' => 'fa-box-archive', 'roles' => ['admin', 'technik', 'sofer']],
     ['c' => 'vehicle', 'label' => 'Vozidlá', 'icon' => 'fa-truck', 'roles' => ['admin', 'technik', 'sofer']],
     ['c' => 'service', 'label' => 'Servis', 'icon' => 'fa-screwdriver-wrench', 'roles' => ['admin', 'technik', 'sofer']],
+
+    ['c' => 'user', 'label' => 'Používatelia', 'icon' => 'fa-users', 'roles' => ['admin']],
     ['c' => 'category', 'label' => 'Kategórie', 'icon' => 'fa-tags', 'roles' => ['admin']],
 ];
 ?>
