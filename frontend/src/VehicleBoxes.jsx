@@ -75,7 +75,7 @@ export default function VehicleBoxes({ config }) {
             <li key={box.id} className="flex items-center justify-between gap-4">
               <span>
                 <span className="font-mono font-semibold">{box.code}</span>
-                <span className="text-muted"> – {box.description}</span>
+                <span className="text-muted"> - {box.description}</span>
               </span>
               {config.canManage && (
                 <button
@@ -101,7 +101,7 @@ export default function VehicleBoxes({ config }) {
             >
               <option value="">Vyberte box na naloženie</option>
               {state.available.map((box) => (
-                <option key={box.id} value={box.id}>{box.code} – {box.description}</option>
+                <option key={box.id} value={box.id}>{box.code} - {box.description}</option>
               ))}
             </select>
             <button

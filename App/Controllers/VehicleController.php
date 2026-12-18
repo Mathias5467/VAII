@@ -6,6 +6,7 @@ use App\Models\Vehicle;
 use App\Models\User;
 use App\Models\Box;
 use App\Support\Validator;
+use App\Support\ServiceSync;
 use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
@@ -72,11 +73,13 @@ class VehicleController extends BaseController
             return $this->form($vehicle, $values, $validator->errors())->setStatusCode(422);
         }
 
+        $oldStatus = $vehicle?->getStatus() ?? '';
         $vehicle ??= new Vehicle();
         $vehicle->setName($values['name']);
         $vehicle->setCapacity((int)$values['capacity']);
         $vehicle->setStatus($values['status']);
         $vehicle->save();
+        ServiceSync::sync($vehicle, $oldStatus, $this->user->getId());
 
         return $this->redirect('?c=vehicle');
     }
@@ -102,8 +105,10 @@ class VehicleController extends BaseController
             throw new HttpException(400, 'Neplatný stav vozidla.');
         }
 
+        $oldStatus = $vehicle->getStatus();
         $vehicle->setStatus($status);
         $vehicle->save();
+        ServiceSync::sync($vehicle, $oldStatus, $this->user->getId());
 
         return $this->json($this->state($vehicle));
     }

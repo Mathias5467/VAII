@@ -116,7 +116,8 @@ INSERT INTO `equipment` (`serial_number`, `name`, `manufacturer`, `model`, `cate
 
 INSERT INTO `equipment_service` (`equipment_id`, `description`, `date_from`, `date_to`, `cost`, `user_id`) VALUES
 (2, 'Nefunguje fader na kanáli 5, výmena potenciometra', '2026-12-03', NULL, NULL, 2),
-(3, 'Prasknutý konektor XLR, opravené spájkovaním', '2026-11-20', '2026-11-22', 15.00, 2);
+(3, 'Prasknutý konektor XLR, opravené spájkovaním', '2026-11-20', '2026-11-22', 15.00, 2),
+(8, 'Aktualizácia firmvéru', '2026-12-09', NULL, NULL, 2);
 
 INSERT INTO `vehicle_service` (`vehicle_id`, `description`, `date_from`, `date_to`, `cost`, `user_id`) VALUES
 (1, 'Pravidelný servis, výmena oleja', '2026-10-12', '2026-10-12', 120.00, 3),

@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Equipment;
 use App\Models\User;
 use App\Support\Validator;
+use App\Support\ServiceSync;
 use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
@@ -96,6 +97,8 @@ class EquipmentController extends BaseController
             return $this->form($equipment, $values, $validator->errors())->setStatusCode(422);
         }
 
+        $oldStatus = $equipment?->getStatus() ?? '';
+
         $equipment ??= new Equipment();
         $equipment->setSerialNumber($values['serial_number']);
         $equipment->setName($values['name']);
@@ -103,7 +106,8 @@ class EquipmentController extends BaseController
         $equipment->setBoxId($values['box_id'] === '' ? null : (int)$values['box_id']);
         $equipment->setStatus($values['status']);
         $equipment->save();
-
+        ServiceSync::sync($equipment, $oldStatus, $this->user->getId());
+        
         return $this->redirect('?c=equipment');
     }
 
@@ -337,8 +341,11 @@ class EquipmentController extends BaseController
             throw new HttpException(400, 'Neplatný stav zariadenia.');
         }
 
+        $oldStatus = $equipment->getStatus();
         $equipment->setStatus($status);
         $equipment->save();
+
+        ServiceSync::sync($equipment, $oldStatus, $this->user->getId());
     }
 
     private function orderBy(Request $request): string
