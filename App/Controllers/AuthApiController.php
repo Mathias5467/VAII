@@ -20,19 +20,9 @@ class AuthApiController extends BaseController
             throw new HttpException(405);
         }
 
-        try {
-            $data = $request->json();
-        } catch (\JsonException) {
-            throw new HttpException(400, 'Neplatný JSON.');
-        }
-
-        if (!is_object($data)) {
-            throw new HttpException(400, 'Neplatná požiadavka.');
-        }
-
         $logged = $this->app->getAuthenticator()->login(
-            (string)($data->username ?? ''),
-            (string)($data->password ?? '')
+            (string)$request->post('username'),
+            (string)$request->post('password')
         );
 
         if (!$logged) {

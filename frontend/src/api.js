@@ -19,9 +19,8 @@ async function request(url, options = {}) {
 
 export const getJson = (url, signal) => request(url, { signal })
 
-export const postJson = (url, body) =>
+export const postForm = (url, fields) =>
   request(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    body: new URLSearchParams(fields),
   })

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getJson, postJson } from './api'
+import { getJson, postForm } from './api'
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown } from 'lucide-react';
 
 const emptyFilters = { search: '', category_id: '', status: '', box: '' }
@@ -85,7 +85,7 @@ export default function EquipmentTable({ config }) {
     const changeStatus = (item, status) => {
         setSavingId(item.id)
 
-        postJson('?c=equipment&a=changeStatus', { id: item.id, status })
+        postForm('?c=equipment&a=changeStatus', { id: item.id, status })
         .then((updated) => {
             setData((current) => ({
             ...current,

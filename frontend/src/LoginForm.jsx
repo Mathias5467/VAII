@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { postJson } from './api'
+import { postForm } from './api'
 
 const inputClass =
   'w-full rounded-md border border-line-strong bg-surface px-3 py-2 focus:outline-2 focus:outline-accent'
@@ -15,7 +15,7 @@ export default function LoginForm() {
     setBusy(true)
     setError('')
 
-    postJson('?c=authApi&a=login', { username: form.username, password: form.password })
+    postForm('?c=authApi&a=login', { username: form.username, password: form.password })
       .then((result) => window.location.assign(result.redirect))
       .catch((err) => {
         setError(err.message)

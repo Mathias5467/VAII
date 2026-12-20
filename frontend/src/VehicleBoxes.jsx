@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { postJson } from './api'
+import { postForm } from './api'
 
 const badgeClasses = {
   'Dostupné': 'badge-ok',
@@ -16,7 +16,7 @@ export default function VehicleBoxes({ config }) {
   const send = (action, body) => {
     setBusy(true)
 
-    return postJson('?c=vehicle&a=' + action, { id: state.id, ...body })
+    return postForm('?c=vehicle&a=' + action, { id: state.id, ...body })
       .then((next) => {
         setState(next)
         setError('')

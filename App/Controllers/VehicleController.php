@@ -97,10 +97,13 @@ class VehicleController extends BaseController
 
     public function changeStatus(Request $request): Response
     {
-        $data = $this->jsonBody($request);
-        $vehicle = $this->findVehicle((int)($data->id ?? 0));
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
 
-        $status = (string)($data->status ?? '');
+        $vehicle = $this->findVehicle((int)$request->post('id'));
+
+        $status = (string)$request->post('status');
         if (!in_array($status, Vehicle::STATUSES, true)) {
             throw new HttpException(400, 'Neplatný stav vozidla.');
         }
@@ -115,10 +118,13 @@ class VehicleController extends BaseController
 
     public function loadBox(Request $request): Response
     {
-        $data = $this->jsonBody($request);
-        $vehicle = $this->findVehicle((int)($data->id ?? 0));
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
 
-        $box = Box::getOne((int)($data->box_id ?? 0));
+        $vehicle = $this->findVehicle((int)$request->post('id'));
+
+        $box = Box::getOne((int)$request->post('box_id'));
         if ($box === null) {
             throw new HttpException(404, 'Box neexistuje.');
         }
@@ -137,10 +143,13 @@ class VehicleController extends BaseController
 
     public function unloadBox(Request $request): Response
     {
-        $data = $this->jsonBody($request);
-        $vehicle = $this->findVehicle((int)($data->id ?? 0));
+        if (!$request->isPost()) {
+            throw new HttpException(405);
+        }
 
-        $box = Box::getOne((int)($data->box_id ?? 0));
+        $vehicle = $this->findVehicle((int)$request->post('id'));
+
+        $box = Box::getOne((int)$request->post('box_id'));
         if ($box === null || $box->getVehicleId() !== $vehicle->getId()) {
             throw new HttpException(404, 'Box nie je naložený v tomto vozidle.');
         }
@@ -185,25 +194,6 @@ class VehicleController extends BaseController
             ->maxLength('name', $values['name'], 100, 'Názov')
             ->matches('capacity', $values['capacity'], '/^[1-9][0-9]{0,2}$/', 'Kapacita musí byť celé číslo od 1 do 999.')
             ->check('status', in_array($values['status'], Vehicle::STATUSES, true), 'Vyberte platný stav.');
-    }
-
-    private function jsonBody(Request $request): object
-    {
-        if (!$request->isPost()) {
-            throw new HttpException(405);
-        }
-
-        try {
-            $data = $request->json();
-        } catch (\JsonException) {
-            throw new HttpException(400, 'Neplatný JSON.');
-        }
-
-        if (!is_object($data)) {
-            throw new HttpException(400, 'Neplatná požiadavka.');
-        }
-
-        return $data;
     }
 
     private function state(Vehicle $vehicle): array

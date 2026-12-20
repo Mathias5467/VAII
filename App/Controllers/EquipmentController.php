@@ -151,18 +151,8 @@ class EquipmentController extends BaseController
             throw new HttpException(405);
         }
 
-        try {
-            $data = $request->json();
-        } catch (\JsonException) {
-            throw new HttpException(400, 'Neplatný JSON.');
-        }
-
-        if (!is_object($data)) {
-            throw new HttpException(400, 'Neplatná požiadavka.');
-        }
-
-        $equipment = $this->findEquipment((int)($data->id ?? 0));
-        $this->updateStatus($equipment, (string)($data->status ?? ''));
+        $equipment = $this->findEquipment((int)$request->post('id'));
+        $this->updateStatus($equipment, (string)$request->post('status'));
 
         return $this->json($this->toArray($equipment));
     }
