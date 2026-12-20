@@ -33,11 +33,6 @@ class UserIdentity implements IIdentity
 
     public function getRoleLabel(): string
     {
-        return match ($this->role) {
-            User::ROLE_ADMIN => 'Správca skladu',
-            User::ROLE_TECHNIK => 'Technik',
-            User::ROLE_SOFER => 'Šofér',
-            default => $this->role,
-        };
+        return User::ROLES[$this->role] ?? $this->role;
     }
 }

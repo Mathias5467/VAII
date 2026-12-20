@@ -77,7 +77,7 @@ Správca skladu (admin):
 
 **equipment**
 - **Účel:** evidencia jednotlivých zariadení.
-- **Atribúty:** id, name, manufacturer, model, serial_number (unikátne), status (dostupná / v servise / poškodená), note, acquired_at, category_id, box_id.
+- **Atribúty:** id, name, serial_number (unikátne), status (dostupná / v servise / poškodená), category_id, box_id.
 - **Vzťahy:** patrí do jednej kategórie, môže byť v jednom boxe (alebo vo sklade), môže mať viac servisných záznamov a fotografií.
 
 **equipment_photos**

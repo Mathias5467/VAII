@@ -26,9 +26,7 @@ class EquipmentPhoto extends Model
     public function getCaption(): ?string { return $this->caption; }
     public function setCaption(?string $caption): void { $this->caption = $caption; }
 
-    public function getUploadedBy(): ?int { return $this->uploaded_by; }
     public function setUploadedBy(?int $uploaded_by): void { $this->uploaded_by = $uploaded_by; }
 
-    public function getUploadedAt(): string { return $this->uploaded_at; }
     public function setUploadedAt(string $uploaded_at): void { $this->uploaded_at = $uploaded_at; }
 }

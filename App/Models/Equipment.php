@@ -13,10 +13,6 @@ class Equipment extends Model
     protected int $category_id;
     protected ?int $box_id = null;
     protected string $status;
-    protected ?string $manufacturer = null;
-    protected ?string $model = null;
-    protected ?string $note = null;
-    protected ?string $acquired_at = null;
 
     public function getId(): int { return $this->id; }
     
@@ -44,16 +40,12 @@ class Equipment extends Model
         return $this->box_id ? Box::getOne($this->box_id) : null;
     }
 
-    public function getManufacturer(): ?string { return $this->manufacturer; }
     public function setManufacturer(?string $manufacturer): void { $this->manufacturer = $manufacturer; }
 
-    public function getModel(): ?string { return $this->model; }
     public function setModel(?string $model): void { $this->model = $model; }
 
-    public function getNote(): ?string { return $this->note; }
     public function setNote(?string $note): void { $this->note = $note; }
 
-    public function getAcquiredAt(): ?string { return $this->acquired_at; }
     public function setAcquiredAt(?string $acquired_at): void { $this->acquired_at = $acquired_at; }
 
     public function getPhotos(): array

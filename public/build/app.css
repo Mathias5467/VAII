@@ -346,7 +346,7 @@
     font-size: 12px;
   }
 
-  .menu-check, .menu-overlay {
+  .menu-check {
     display: none;
   }
 
@@ -619,14 +619,6 @@
 
     .menu-check:checked ~ .app .sidebar {
       transform: none;
-    }
-
-    .menu-check:checked ~ .app .menu-overlay {
-      z-index: 10;
-      background: #0006;
-      display: block;
-      position: fixed;
-      inset: 0;
     }
 
     .menu-close {

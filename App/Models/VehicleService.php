@@ -33,6 +33,5 @@ class VehicleService extends Model
     public function getCost(): ?string { return $this->cost; }
     public function setCost(?string $cost): void { $this->cost = $cost; }
 
-    public function getUserId(): ?int { return $this->user_id; }
     public function setUserId(?int $user_id): void { $this->user_id = $user_id; }
 }

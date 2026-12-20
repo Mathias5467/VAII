@@ -52,10 +52,6 @@
     display: none;
     }
 
-    .menu-overlay {
-    display: none;
-    }
-
     .menu-close {
     display: none;
     margin-left: auto;
@@ -329,14 +325,6 @@
 
     .menu-check:checked ~ .app .sidebar {
         transform: none;
-    }
-
-    .menu-check:checked ~ .app .menu-overlay {
-        display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 10;
-        background: rgb(0 0 0 / 0.4);
     }
 
     .menu-close {

@@ -54,6 +54,5 @@ class User extends Model
     public function isActive(): bool { return $this->is_active === 1; }
     public function setActive(bool $active): void { $this->is_active = $active ? 1 : 0; }
 
-    public function getCreatedAt(): ?string { return $this->created_at; }
     public function setCreatedAt(string $created_at): void { $this->created_at = $created_at; }
 }
