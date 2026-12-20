@@ -35,7 +35,7 @@ class EquipmentController extends BaseController
             return true;
         }
         if ($this->user->hasRole(User::ROLE_TECHNIK)) {
-            return in_array($action, ['index', 'edit', 'store', 'list', 'changeStatus', 'photo', 'uploadPhoto'], true);
+            return in_array($action, ['index', 'edit', 'store', 'list', 'changeStatus', 'uploadPhoto'], true);
         }
 
         return false;
@@ -118,7 +118,7 @@ class EquipmentController extends BaseController
         $equipment = $this->findEquipment($request->post('id'));
 
         foreach ($equipment->getPhotos() as $photo) {
-            $photo . delete();
+            $photo->delete();
         }
 
         $equipment->delete();
@@ -155,29 +155,6 @@ class EquipmentController extends BaseController
         $this->updateStatus($equipment, (string)$request->post('status'));
 
         return $this->json($this->toArray($equipment));
-    }
-
-    public function photo(Request $request): Response
-    {
-        $photo = EquipmentPhoto::getOne((int)$request->get('id'));
-        if ($photo === null || !is_file($photo->getPath())) {
-            throw new HttpException(404);
-        }
-
-        return new class ($photo->getPath(), $photo->getMime()) extends Response {
-            public function __construct(private string $path, private string $mime)
-            {
-            }
-
-            protected function generate(): void
-            {
-                header('Content-Type: ' . $this->mime);
-                header('Content-Length: ' . filesize($this->path));
-                header('X-Content-Type-Options: nosniff');
-                header('Cache-Control: private, max-age=86400');
-                readfile($this->path);
-            }
-        };
     }
 
     public function uploadPhoto(Request $request): Response

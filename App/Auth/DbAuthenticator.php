@@ -10,8 +10,6 @@ use Framework\Core\IIdentity;
 
 class DbAuthenticator extends SessionAuthenticator
 {
-    private ?AppUser $checked = null;
-
     public function __construct(App $app)
     {
         session_set_cookie_params([
@@ -26,26 +24,17 @@ class DbAuthenticator extends SessionAuthenticator
 
     public function getUser(): AppUser
     {
-        if ($this->checked !== null) {
-            return $this->checked;
-        }
-
         $user = parent::getUser();
+
         if ($user->isLoggedIn()) {
             $current = User::getOne($user->getId());
             if ($current === null || !$current->isActive() || $current->getRole() !== $user->getRole()) {
                 $this->logout();
-                $user = new AppUser();
+                return new AppUser();
             }
         }
 
-        return $this->checked = $user;
-    }
-
-    public function logout(): void
-    {
-        $this->checked = null;
-        parent::logout();
+        return $user;
     }
 
     protected function authenticate(string $username, string $password): ?IIdentity

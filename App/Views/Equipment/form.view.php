@@ -95,8 +95,8 @@ $error = fn (string $field): string => isset($errors[$field])
             <div class="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
                 <?php foreach ($photos as $photo) : ?>
                     <figure>
-                        <a href="?c=equipment&a=photo&id=<?= $photo->getId() ?>" target="_blank" rel="noopener">
-                            <img src="?c=equipment&a=photo&id=<?= $photo->getId() ?>" loading="lazy"
+                        <a href="<?= htmlspecialchars($photo->getUrl()) ?>" target="_blank" rel="noopener">
+                            <img src="<?= htmlspecialchars($photo->getUrl()) ?>" loading="lazy"
                                  alt="<?= htmlspecialchars($photo->getCaption() ?? 'Fotografia zariadenia') ?>"
                                  class="h-32 w-full rounded-md border border-line object-cover">
                         </a>

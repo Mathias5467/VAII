@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Configuration;
 use Framework\Core\Model;
 use Framework\Http\UploadedFile;
 
@@ -68,7 +69,7 @@ class EquipmentPhoto extends Model
 
     public static function directory(): string
     {
-        return dirname(__DIR__, 2) . '/storage/photos';
+        return rtrim(dirname(__DIR__, 2) . '/public/' . Configuration::UPLOAD_DIR, '/');
     }
 
     public function getPath(): string
@@ -76,11 +77,9 @@ class EquipmentPhoto extends Model
         return self::directory() . '/' . basename($this->file_name);
     }
 
-    public function getMime(): string
+    public function getUrl(): string
     {
-        $extension = pathinfo($this->file_name, PATHINFO_EXTENSION);
-
-        return array_search($extension, self::TYPES, true) ?: 'application/octet-stream';
+        return Configuration::UPLOAD_URL . $this->file_name;
     }
 
     public static function validateUpload(?UploadedFile $file): ?string
