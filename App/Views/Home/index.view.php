@@ -3,7 +3,7 @@
 /** @var \Framework\Support\View $view */
 
 if (!$user->isLoggedIn()) {
-    $view->setLayout('login');
+    $view->setLayout('auth');
 }
 ?>
 

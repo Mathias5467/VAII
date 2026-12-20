@@ -3,7 +3,7 @@
 /** @var bool $showDetail */
 /** @var \Framework\Support\View $view */
 
-$view->setLayout('login');
+$view->setLayout('auth');
 
 $code = $exception->getCode();
 $texts = [

@@ -4,7 +4,7 @@
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Support\View $view */
 
-$view->setLayout('login');
+$view->setLayout('auth');
 ?>
 
 <div class="w-full max-w-sm">
