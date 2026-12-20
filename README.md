@@ -44,20 +44,20 @@ Technik:
 - Technik vyfiltruje techniku podľa stavu (dostupná, v servise, poškodená) alebo kategórie.
 - Technik zmení prevádzkový stav zariadenia (napr. označí mikrofón ako V servise alebo Poškodený).
 - Technik nahrá fotografiu poškodenia k zariadeniu.
-- Technik si zobrazí detail boxu a zoznam techniky, ktorá sa v ňom nachádza.
+- Technik si zobrazí zoznam boxov a techniku, ktorá sa v nich nachádza.
 - Technik si zobrazí prehľad servisovanej techniky.
 
 Šofér:
 - Šofér si zobrazí zoznam vozidiel a ich aktuálny stav.
 - Šofér zmení prevádzkový stav vozidla (dostupné, v servise, mimo prevádzky).
 - Šofér zaeviduje servis vozidla (dátum, popis, náklady).
-- Šofér si zobrazí, ktoré boxy sú priradené k jeho vozidlu.
+- Šofér si zobrazí, ktoré boxy sú naložené vo vozidle.
 
 Správca skladu (admin):
 - Admin vytvorí, upraví a zmaže techniku (CRUD).
 - Admin spravuje kategórie techniky (mikrofóny, mixpulty, kabeláž, …).
 - Admin vytvorí box a priradí do neho techniku.
-- Admin priradí boxy do vozidla a naplánuje jeho vyťaženie pred vystúpením.
+- Admin priradí boxy do vozidla (naloží ich) a sleduje jeho kapacitu.
 - Admin spravuje vozidlá (CRUD).
 - Admin spravuje fotografie techniky (nahratie, zmazanie).
 - Admin vytvorí používateľské konto a priradí mu rolu.
@@ -67,7 +67,7 @@ Správca skladu (admin):
 ## Plánované entity
 **users**
 - **Účel:** prihlasovanie a riadenie prístupu podľa rolí.
-- **Atribúty:** id, name, email (unikátny), password_hash, role (admin / technik / sofer), is_active, created_at.
+- **Atribúty:** id, username (unikátne), name, email (unikátny), password_hash, role (admin / technik / sofer), is_active, created_at.
 - **Vzťahy:** môže vytvárať servisné záznamy a nahrávať fotografie.
 
 **categories**
@@ -120,10 +120,10 @@ Správca skladu (admin):
 - **Prihlásenie** - formulár pre prihlásenie používateľa (asynchrónne, AJAX).
 - **Dashboard** - rýchly prehľad: počet dostupnej techniky, techniky v servise, poškodenej techniky, stav vozidiel.
 - **Zoznam techniky** - tabuľka s vyhľadávaním a filtrovaním podľa stavu a kategórie (AJAX), zmena stavu priamo v tabuľke.
-- **Detail / formulár techniky** - zobrazenie detailu, galéria fotografií, história servisu, pridanie a úprava.
-- **Zoznam boxov a detail boxu** - obsah boxu, jeho priradenie k vozidlu, pridávanie a odoberanie techniky.
-- **Zoznam vozidiel a detail vozidla** - stav vozidla, priradené boxy, servisné záznamy.
-- **Prehľad servisu** - zoznam techniky a vozidiel, ktoré sú aktuálne v servise.
+- **Formulár techniky** - pridanie a úprava, galéria fotografií s nahrávaním.
+- **Zoznam boxov** - obsah boxu, pridanie, úprava a mazanie boxov (admin).
+- **Zoznam vozidiel a detail vozidla** - stav vozidla, naložené boxy, kapacita.
+- **Servis** - prebiehajúci servis a história techniky aj vozidiel, ukončenie servisu.
 - **Správa kategórií** - správa kategórií techniky (admin).
 - **Správa používateľov** - zoznam kont, vytváranie, úprava, priraďovanie rolí (admin).
 
@@ -133,9 +133,9 @@ Správca skladu (admin):
 - Prihlásenie a odhlásenie, autorizácia podľa rolí (návštevník, technik, šofér, admin).
 - Landing page pre návštevníka.
 - CRUD pre techniku, boxy, kategórie a vozidlá (admin).
-- Zoznamy techniky, boxov a vozidiel s vyhľadávaním a filtrovaním.
+- Zoznam techniky s vyhľadávaním, filtrovaním, triedením a stránkovaním.
 - Zmena prevádzkového stavu techniky (technik) a vozidiel (šofér).
-- Priradenie techniky do boxu a boxov do vozidla.
+- Priradenie techniky do boxu a boxov do vozidla (s kontrolou kapacity).
 - Nahrávanie a správa fotografií techniky (upload súborov).
 - Evidencia servisu techniky a vozidiel.
 - Správa používateľov a rolí (admin).
@@ -144,10 +144,11 @@ Správca skladu (admin):
 - Validácia vstupov na strane servera aj klienta (typ aj platná hodnota), ochrana proti SQL injection, heslá uložené ako hash.
 - Responzívny dizajn a spustenie v prostredí Docker s importom ukážkových dát.
 
-**Rozširujúce funkcie**
-- Dashboard so štatistikami a grafmi dostupnosti.
-- Plánovanie akcií (entita Event) a automatická kontrola dostupnosti techniky na dané obdobie.
-- Kontrola kapacity vozidla a upozornenie na jeho preťaženie.
-- Export zoznamu naloženej techniky do PDF.
-- Notifikácie pri poškodení techniky alebo blížiacom sa servise.
-- Záznam histórie zmien.
+**Rozširujúce funkcie** (**+** hotové, **−** zatiaľ nie)
+- **+** Dashboard so štatistikami a grafmi dostupnosti.
+- **+** Kontrola kapacity vozidla a upozornenie na jeho preťaženie.
+- **+** Frontend v Reacte (zoznam techniky, boxy vo vozidle, dashboard, prihlásenie) a Tailwind CSS.
+- **−** Plánovanie akcií (entita Event) a automatická kontrola dostupnosti techniky na dané obdobie.
+- **−** Export zoznamu naloženej techniky do PDF.
+- **−** Notifikácie pri poškodení techniky alebo blížiacom sa servise.
+- **−** Záznam histórie zmien.
