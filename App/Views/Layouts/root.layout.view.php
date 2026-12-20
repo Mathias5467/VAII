@@ -3,7 +3,7 @@
 /** @var \Framework\Auth\AppUser $user */
 /** @var \Framework\Support\LinkGenerator $link */
 
-\App\Support\SecurityHeaders::send();
+
 
 $isLogged = $user->isLoggedIn();
 $role = $isLogged ? $user->getRole() : null;
