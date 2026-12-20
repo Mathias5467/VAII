@@ -1,6 +1,6 @@
 <?php
 /** @var string $type */
-/** @var array $types */
+/** @var array $labels */
 /** @var bool $history */
 /** @var array $rows */
 /** @var \Framework\Auth\AppUser $user */
@@ -17,9 +17,9 @@ $date = fn (?string $value): string => $value ? date('d. m. Y', strtotime($value
 </div>
 
 <div class="mb-4 flex flex-wrap items-center gap-2">
-    <?php if (count($types) > 1) : ?>
-        <?php foreach ($types as $key => $config) : ?>
-            <a href="?c=service&type=<?= $key ?>" class="btn <?= $key === $type ? 'btn-primary' : '' ?>"><?= $config['label'] ?></a>
+    <?php if (count($labels) > 1) : ?>
+        <?php foreach ($labels as $key => $label) : ?>
+            <a href="?c=service&type=<?= $key ?>" class="btn <?= $key === $type ? 'btn-primary' : '' ?>"><?= $label ?></a>
         <?php endforeach; ?>
         <span class="grow"></span>
     <?php endif; ?>

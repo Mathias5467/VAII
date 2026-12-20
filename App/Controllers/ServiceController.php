@@ -9,6 +9,7 @@ use App\Models\Vehicle;
 use App\Models\VehicleService;
 use App\Support\Validator;
 use Framework\Core\BaseController;
+use Framework\Core\Model;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
@@ -16,25 +17,11 @@ use Framework\Http\Responses\ViewResponse;
 
 class ServiceController extends BaseController
 {
-    private const TYPES = [
-        'equipment' => [
-            'label' => 'Technika',
-            'service' => EquipmentService::class,
-            'target' => Equipment::class,
-            'fk' => 'equipment_id',
-            'busy' => 'V servise',
-            'free' => 'Dostupná',
-            'role' => User::ROLE_TECHNIK,
-        ],
-        'vehicle' => [
-            'label' => 'Vozidlá',
-            'service' => VehicleService::class,
-            'target' => Vehicle::class,
-            'fk' => 'vehicle_id',
-            'busy' => 'V servise',
-            'free' => 'Dostupné',
-            'role' => User::ROLE_SOFER,
-        ],
+    private const BUSY = 'V servise';
+
+    private const LABELS = [
+        'equipment' => 'Technika',
+        'vehicle' => 'Vozidlá',
     ];
 
     public function authorize(Request $request, string $action): bool
@@ -53,16 +40,29 @@ class ServiceController extends BaseController
     {
         $type = $this->typeOf($request);
         $history = $request->get('history') === '1';
-        $service = self::TYPES[$type]['service'];
 
-        $records = $service::getAll($history ? 'date_to IS NOT NULL' : 'date_to IS NULL', [], 'date_from DESC, id DESC');
-        $names = $this->targetNames($type);
+        $names = [];
+        foreach ($this->targets($type) as $target) {
+            $names[$target->getId()] = $target->getName();
+        }
+
+        $rows = [];
+        foreach ($this->records($type, $history) as $record) {
+            $rows[] = [
+                'id' => $record->getId(),
+                'target' => $names[$this->targetIdOf($type, $record)] ?? '?',
+                'description' => $record->getDescription(),
+                'date_from' => $record->getDateFrom(),
+                'date_to' => $record->getDateTo(),
+                'cost' => $record->getCost(),
+            ];
+        }
 
         return $this->html([
             'type' => $type,
-            'types' => array_intersect_key(self::TYPES, array_flip($this->allowedTypes())),
+            'labels' => array_intersect_key(self::LABELS, array_flip($this->allowedTypes())),
             'history' => $history,
-            'rows' => array_map(fn ($record) => $this->row($record, $names), $records),
+            'rows' => $rows,
         ]);
     }
 
@@ -83,8 +83,6 @@ class ServiceController extends BaseController
         }
 
         $type = $this->typeOf($request);
-        $config = self::TYPES[$type];
-        $targetClass = $config['target'];
 
         $values = [
             'target_id' => (string)$request->post('target_id'),
@@ -93,7 +91,7 @@ class ServiceController extends BaseController
             'cost' => trim((string)$request->post('cost')),
         ];
 
-        $target = $targetClass::getOne((int)$values['target_id']);
+        $target = $this->findTarget($type, (int)$values['target_id']);
 
         $validator = (new Validator())
             ->check('target_id', $target !== null, 'Vyberte platnú položku.')
@@ -113,7 +111,7 @@ class ServiceController extends BaseController
         $record->setUserId($this->user->getId());
         $record->save();
 
-        $target->setStatus($config['busy']);
+        $target->setStatus(self::BUSY);
         $target->save();
 
         return $this->redirect('?c=service&type=' . $type);
@@ -135,7 +133,7 @@ class ServiceController extends BaseController
         $record->setDateTo(max(date('Y-m-d'), $record->getDateFrom()));
         $record->save();
 
-        $this->releaseTarget($type, $this->targetIdOf($record));
+        $this->releaseTarget($type, $this->targetIdOf($type, $record));
 
         return $this->redirect('?c=service&type=' . $type);
     }
@@ -148,7 +146,7 @@ class ServiceController extends BaseController
 
         $type = $this->typeOf($request);
         $record = $this->findRecord($type, $request->post('id'));
-        $targetId = $this->targetIdOf($record);
+        $targetId = $this->targetIdOf($type, $record);
 
         $record->delete();
         $this->releaseTarget($type, $targetId);
@@ -159,10 +157,16 @@ class ServiceController extends BaseController
     private function allowedTypes(): array
     {
         if ($this->user->hasRole(User::ROLE_ADMIN)) {
-            return array_keys(self::TYPES);
+            return ['equipment', 'vehicle'];
+        }
+        if ($this->user->hasRole(User::ROLE_TECHNIK)) {
+            return ['equipment'];
+        }
+        if ($this->user->hasRole(User::ROLE_SOFER)) {
+            return ['vehicle'];
         }
 
-        return array_keys(array_filter(self::TYPES, fn ($config) => $this->user->hasRole($config['role'])));
+        return [];
     }
 
     private function typeOf(Request $request): ?string
@@ -172,70 +176,79 @@ class ServiceController extends BaseController
         return $type === null ? ($this->allowedTypes()[0] ?? null) : (string)$type;
     }
 
-    private function findRecord(string $type, mixed $id): EquipmentService|VehicleService
+    private function records(string $type, bool $history): array
     {
-        $service = self::TYPES[$type]['service'];
-        $record = $id ? $service::getOne($id) : null;
+        $where = $history ? 'date_to IS NOT NULL' : 'date_to IS NULL';
+        $order = 'date_from DESC, id DESC';
+
+        if ($type === 'equipment') {
+            return EquipmentService::getAll($where, [], $order);
+        }
+
+        return VehicleService::getAll($where, [], $order);
+    }
+
+    private function findRecord(string $type, mixed $id): Model
+    {
+        $record = null;
+        if ($id) {
+            $record = $type === 'equipment' ? EquipmentService::getOne($id) : VehicleService::getOne($id);
+        }
         if ($record === null) {
             throw new HttpException(404);
         }
+
         return $record;
     }
 
-    private function newRecord(string $type, int $targetId): EquipmentService|VehicleService
+    private function newRecord(string $type, int $targetId): Model
     {
         if ($type === 'equipment') {
             $record = new EquipmentService();
             $record->setEquipmentId($targetId);
+
             return $record;
         }
 
         $record = new VehicleService();
         $record->setVehicleId($targetId);
+
         return $record;
     }
 
-    private function targetIdOf(EquipmentService|VehicleService $record): int
+    private function targetIdOf(string $type, Model $record): int
     {
-        return $record instanceof EquipmentService ? $record->getEquipmentId() : $record->getVehicleId();
+        return $type === 'equipment' ? $record->getEquipmentId() : $record->getVehicleId();
     }
 
-    private function targetNames(string $type): array
+    private function targets(string $type): array
     {
-        $targetClass = self::TYPES[$type]['target'];
+        return $type === 'equipment' ? Equipment::getAll(null, [], 'name') : Vehicle::getAll(null, [], 'name');
+    }
 
-        $names = [];
-        foreach ($targetClass::getAll() as $target) {
-            $names[$target->getId()] = $target->getName();
+    private function findTarget(string $type, int $id): ?Model
+    {
+        return $type === 'equipment' ? Equipment::getOne($id) : Vehicle::getOne($id);
+    }
+
+    private function openRecordsCount(string $type, int $targetId): int
+    {
+        if ($type === 'equipment') {
+            return EquipmentService::getCount('equipment_id = ? AND date_to IS NULL', [$targetId]);
         }
-        return $names;
-    }
 
-    private function row(EquipmentService|VehicleService $record, array $names): array
-    {
-        return [
-            'id' => $record->getId(),
-            'target' => $names[$this->targetIdOf($record)] ?? '?',
-            'description' => $record->getDescription(),
-            'date_from' => $record->getDateFrom(),
-            'date_to' => $record->getDateTo(),
-            'cost' => $record->getCost(),
-        ];
+        return VehicleService::getCount('vehicle_id = ? AND date_to IS NULL', [$targetId]);
     }
 
     private function releaseTarget(string $type, int $targetId): void
     {
-        $config = self::TYPES[$type];
-        $service = $config['service'];
-        $targetClass = $config['target'];
-
-        if ($service::getCount($config['fk'] . ' = ? AND date_to IS NULL', [$targetId]) > 0) {
+        if ($this->openRecordsCount($type, $targetId) > 0) {
             return;
         }
 
-        $target = $targetClass::getOne($targetId);
-        if ($target !== null && $target->getStatus() === $config['busy']) {
-            $target->setStatus($config['free']);
+        $target = $this->findTarget($type, $targetId);
+        if ($target !== null && $target->getStatus() === self::BUSY) {
+            $target->setStatus($type === 'equipment' ? Equipment::STATUSES[0] : Vehicle::STATUSES[0]);
             $target->save();
         }
     }
@@ -249,14 +262,12 @@ class ServiceController extends BaseController
 
     private function form(string $type, array $values, array $errors = []): ViewResponse
     {
-        $targetClass = self::TYPES[$type]['target'];
-
         return $this->html([
             'type' => $type,
-            'config' => self::TYPES[$type],
+            'label' => self::LABELS[$type],
             'values' => $values,
             'errors' => $errors,
-            'targets' => $targetClass::getAll(null, [], 'name'),
+            'targets' => $this->targets($type),
         ], 'form');
     }
 }

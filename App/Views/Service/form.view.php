@@ -1,6 +1,6 @@
 <?php
 /** @var string $type */
-/** @var array $config */
+/** @var string $label */
 /** @var array $values */
 /** @var array $errors */
 /** @var array $targets */
@@ -11,7 +11,7 @@ $error = fn (string $field): string => isset($errors[$field])
 ?>
 
 <div class="page-head">
-    <h1 class="page-title">Nový záznam servisu: <?= htmlspecialchars(mb_strtolower($config['label'])) ?></h1>
+    <h1 class="page-title">Nový záznam servisu: <?= htmlspecialchars(mb_strtolower($label)) ?></h1>
 </div>
 
 <div class="card max-w-xl">
