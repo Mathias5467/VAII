@@ -4,14 +4,14 @@ namespace App\Support;
 
 use App\Models\Equipment;
 use App\Models\EquipmentService;
-use App\Models\Vehicle;
 use App\Models\VehicleService;
+use Framework\Core\Model;
 
 class ServiceSync
 {
     private const BUSY = 'V servise';
 
-    public static function sync(Equipment|Vehicle $target, string $oldStatus, ?int $userId): void
+    public static function sync(Model $target, string $oldStatus, ?int $userId): void
     {
         $newStatus = $target->getStatus();
 
@@ -22,40 +22,39 @@ class ServiceSync
         }
     }
 
-    private static function open(Equipment|Vehicle $target, ?int $userId): void
+    private static function open(Model $target, ?int $userId): void
     {
-        [$service, $column] = self::tableOf($target);
-
-        if ($service::getCount("$column = ? AND date_to IS NULL", [$target->getId()]) > 0) {
-            return;
-        }
-
-        $record = new $service();
         if ($target instanceof Equipment) {
+            if (EquipmentService::getCount('equipment_id = ? AND date_to IS NULL', [$target->getId()]) > 0) {
+                return;
+            }
+            $record = new EquipmentService();
             $record->setEquipmentId($target->getId());
         } else {
+            if (VehicleService::getCount('vehicle_id = ? AND date_to IS NULL', [$target->getId()]) > 0) {
+                return;
+            }
+            $record = new VehicleService();
             $record->setVehicleId($target->getId());
         }
+
         $record->setDescription('Servis začatý zmenou stavu');
         $record->setDateFrom(date('Y-m-d'));
         $record->setUserId($userId);
         $record->save();
     }
 
-    private static function closeAll(Equipment|Vehicle $target): void
+    private static function closeAll(Model $target): void
     {
-        [$service, $column] = self::tableOf($target);
+        if ($target instanceof Equipment) {
+            $records = EquipmentService::getAll('equipment_id = ? AND date_to IS NULL', [$target->getId()]);
+        } else {
+            $records = VehicleService::getAll('vehicle_id = ? AND date_to IS NULL', [$target->getId()]);
+        }
 
-        foreach ($service::getAll("$column = ? AND date_to IS NULL", [$target->getId()]) as $record) {
+        foreach ($records as $record) {
             $record->setDateTo(max(date('Y-m-d'), $record->getDateFrom()));
             $record->save();
         }
-    }
-
-    private static function tableOf(Equipment|Vehicle $target): array
-    {
-        return $target instanceof Equipment
-            ? [EquipmentService::class, 'equipment_id']
-            : [VehicleService::class, 'vehicle_id'];
     }
 }
