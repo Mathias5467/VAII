@@ -3,15 +3,26 @@
 namespace App\Auth;
 
 use App\Models\User;
-use Framework\Auth\SessionAuthenticator;
 use Framework\Auth\AppUser;
-use Framework\Core\IIdentity;
+use Framework\Auth\SessionAuthenticator;
 use Framework\Core\App;
-
+use Framework\Core\IIdentity;
 
 class DbAuthenticator extends SessionAuthenticator
 {
     private ?AppUser $checked = null;
+
+    public function __construct(App $app)
+    {
+        session_set_cookie_params([
+            'httponly' => true,
+            'samesite' => 'Lax',
+            'secure' => !empty($_SERVER['HTTPS']),
+        ]);
+        ini_set('session.use_strict_mode', '1');
+
+        parent::__construct($app);
+    }
 
     public function getUser(): AppUser
     {
@@ -37,18 +48,6 @@ class DbAuthenticator extends SessionAuthenticator
         parent::logout();
     }
 
-    public function __construct(App $app)
-    {
-        session_set_cookie_params([
-            'httponly' => true,
-            'samesite' => 'Lax',
-            'secure' => !empty($_SERVER['HTTPS']),
-        ]);
-        ini_set('session.use_strict_mode', '1');
-    
-        parent::__construct($app);
-    }
-    
     protected function authenticate(string $username, string $password): ?IIdentity
     {
         $user = User::findByUsername(trim($username));
@@ -58,5 +57,4 @@ class DbAuthenticator extends SessionAuthenticator
         }
         return null;
     }
-
 }

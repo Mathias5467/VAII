@@ -2,14 +2,14 @@
 
 namespace App\Controllers;
 
-use Framework\Core\BaseController;
-use Framework\Http\Request;
-use Framework\Http\Responses\Response;
 use App\Models\Category;
 use App\Models\Equipment;
 use App\Models\EquipmentService;
 use App\Models\Vehicle;
 use App\Models\VehicleService;
+use Framework\Core\BaseController;
+use Framework\Http\Request;
+use Framework\Http\Responses\Response;
 
 class HomeController extends BaseController
 {
@@ -18,13 +18,11 @@ class HomeController extends BaseController
         return $action !== 'stats' || $this->user->isLoggedIn();
     }
 
-
     public function index(Request $request): Response
     {
         return $this->html();
     }
 
-    
     public function stats(Request $request): Response
     {
         $statuses = array_fill_keys(Equipment::STATUSES, 0);

@@ -5,7 +5,6 @@ namespace App\Auth;
 use App\Models\User;
 use Framework\Core\IIdentity;
 
-
 class UserIdentity implements IIdentity
 {
     private int $id;

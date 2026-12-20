@@ -5,15 +5,15 @@ namespace App\Controllers;
 use App\Models\Box;
 use App\Models\Category;
 use App\Models\Equipment;
+use App\Models\EquipmentPhoto;
 use App\Models\User;
-use App\Support\Validator;
 use App\Support\ServiceSync;
+use App\Support\Validator;
 use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 use Framework\Http\Responses\ViewResponse;
-use App\Models\EquipmentPhoto;
 use Framework\Http\UploadedFile;
 
 class EquipmentController extends BaseController
@@ -105,7 +105,7 @@ class EquipmentController extends BaseController
         $equipment->setStatus($values['status']);
         $equipment->save();
         ServiceSync::sync($equipment, $oldStatus, $this->user->getId());
-        
+
         return $this->redirect('?c=equipment');
     }
 
@@ -340,5 +340,4 @@ class EquipmentController extends BaseController
 
         return "$column $direction, id";
     }
-
 }

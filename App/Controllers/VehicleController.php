@@ -2,11 +2,11 @@
 
 namespace App\Controllers;
 
-use App\Models\Vehicle;
-use App\Models\User;
 use App\Models\Box;
-use App\Support\Validator;
+use App\Models\User;
+use App\Models\Vehicle;
 use App\Support\ServiceSync;
+use App\Support\Validator;
 use Framework\Core\BaseController;
 use Framework\Http\HttpException;
 use Framework\Http\Request;
