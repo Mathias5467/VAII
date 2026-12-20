@@ -40,14 +40,6 @@ class Equipment extends Model
         return $this->box_id ? Box::getOne($this->box_id) : null;
     }
 
-    public function setManufacturer(?string $manufacturer): void { $this->manufacturer = $manufacturer; }
-
-    public function setModel(?string $model): void { $this->model = $model; }
-
-    public function setNote(?string $note): void { $this->note = $note; }
-
-    public function setAcquiredAt(?string $acquired_at): void { $this->acquired_at = $acquired_at; }
-
     public function getPhotos(): array
     {
         return EquipmentPhoto::getAll('equipment_id = ?', [$this->id], 'uploaded_at DESC, id DESC');

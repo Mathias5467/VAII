@@ -18,16 +18,14 @@ class HomeController extends BaseController
         return $action !== 'stats' || $this->user->isLoggedIn();
     }
 
-    /**
-     * Akcia pre úvodnú stránku (Dashboard s placeholderom)
-     * URL: ?c=home
-     */
+
     public function index(Request $request): Response
     {
         return $this->html();
     }
 
-        public function stats(Request $request): Response
+    
+    public function stats(Request $request): Response
     {
         $statuses = array_fill_keys(Equipment::STATUSES, 0);
 

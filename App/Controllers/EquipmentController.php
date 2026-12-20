@@ -14,8 +14,6 @@ use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 use Framework\Http\Responses\ViewResponse;
 use App\Models\EquipmentPhoto;
-use App\Support\FileResponse;
-use App\Support\PhotoStorage;
 use Framework\Http\UploadedFile;
 
 class EquipmentController extends BaseController
@@ -120,7 +118,7 @@ class EquipmentController extends BaseController
         $equipment = $this->findEquipment($request->post('id'));
 
         foreach ($equipment->getPhotos() as $photo) {
-            PhotoStorage::delete($photo->getFileName());
+            $photo.delete();
         }
 
         $equipment->delete();
@@ -172,14 +170,24 @@ class EquipmentController extends BaseController
     public function photo(Request $request): Response
     {
         $photo = EquipmentPhoto::getOne((int)$request->get('id'));
-        if ($photo === null || !is_file(PhotoStorage::path($photo->getFileName()))) {
+        if ($photo === null || !is_file($photo->getPath())) {
             throw new HttpException(404);
         }
 
-        return new FileResponse(
-            PhotoStorage::path($photo->getFileName()),
-            PhotoStorage::mimeOf($photo->getFileName())
-        );
+        return new class($photo->getPath(), $photo->getMime()) extends Response {
+            public function __construct(private string $path, private string $mime)
+            {
+            }
+
+            protected function generate(): void
+            {
+                header('Content-Type: ' . $this->mime);
+                header('Content-Length: ' . filesize($this->path));
+                header('X-Content-Type-Options: nosniff');
+                header('Cache-Control: private, max-age=86400');
+                readfile($this->path);
+            }
+        };
     }
 
     public function uploadPhoto(Request $request): Response
@@ -193,7 +201,7 @@ class EquipmentController extends BaseController
         $file = $file instanceof UploadedFile ? $file : null;
         $caption = trim((string)$request->post('caption'));
 
-        $error = PhotoStorage::validate($file);
+        $error = EquipmentPhoto::validateUpload($file);
         if ($error === null && mb_strlen($caption) > 255) {
             $error = 'Popis môže mať najviac 255 znakov.';
         }
@@ -204,7 +212,7 @@ class EquipmentController extends BaseController
 
         $photo = new EquipmentPhoto();
         $photo->setEquipmentId($equipment->getId());
-        $photo->setFileName(PhotoStorage::save($file));
+        $photo->setFileName(EquipmentPhoto::storeUpload($file));
         $photo->setCaption($caption === '' ? null : $caption);
         $photo->setUploadedBy($this->user->getId());
         $photo->setUploadedAt(date('Y-m-d H:i:s'));
@@ -225,7 +233,6 @@ class EquipmentController extends BaseController
         }
 
         $equipmentId = $photo->getEquipmentId();
-        PhotoStorage::delete($photo->getFileName());
         $photo->delete();
 
         return $this->redirect('?c=equipment&a=edit&id=' . $equipmentId);
@@ -238,18 +245,6 @@ class EquipmentController extends BaseController
             throw new HttpException(404);
         }
         return $equipment;
-    }
-
-    private function saveStatus(Equipment $equipment, string $status): Response
-    {
-        if (!in_array($status, Equipment::STATUSES, true)) {
-            throw new HttpException(400, 'Neplatný stav zariadenia.');
-        }
-
-        $equipment->setStatus($status);
-        $equipment->save();
-
-        return $this->redirect('?c=equipment');
     }
 
     private function form(?Equipment $equipment, array $values, array $errors = []): ViewResponse
