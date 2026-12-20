@@ -14,29 +14,63 @@ class Equipment extends Model
     protected ?int $box_id = null;
     protected string $status;
 
-    public function getId(): int { return $this->id; }
-    
-    public function getSerialNumber(): string { return $this->serial_number; }
-    public function setSerialNumber(string $serial_number): void { $this->serial_number = $serial_number; }
+    public function getId(): int
+    {
+        return $this->id;
+    }
 
-    public function getName(): string { return $this->name; }
-    public function setName(string $name): void { $this->name = $name; }
+    public function getSerialNumber(): string
+    {
+        return $this->serial_number;
+    }
+    public function setSerialNumber(string $serial_number): void
+    {
+        $this->serial_number = $serial_number;
+    }
 
-    public function getCategoryId(): int { return $this->category_id; }
-    public function setCategoryId(int $category_id): void { $this->category_id = $category_id; }
+    public function getName(): string
+    {
+        return $this->name;
+    }
+    public function setName(string $name): void
+    {
+        $this->name = $name;
+    }
+
+    public function getCategoryId(): int
+    {
+        return $this->category_id;
+    }
+    public function setCategoryId(int $category_id): void
+    {
+        $this->category_id = $category_id;
+    }
 
     public function getCategoryObj(): ?Category
     {
         return $this->getOneRelated(Category::class, 'category_id');
     }
 
-    public function getBoxId(): ?int { return $this->box_id; }
-    public function setBoxId(?int $box_id): void { $this->box_id = $box_id; }
+    public function getBoxId(): ?int
+    {
+        return $this->box_id;
+    }
+    public function setBoxId(?int $box_id): void
+    {
+        $this->box_id = $box_id;
+    }
 
-    public function getStatus(): string { return $this->status; }
-    public function setStatus(string $status): void { $this->status = $status; }
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+    public function setStatus(string $status): void
+    {
+        $this->status = $status;
+    }
 
-    public function getBoxObj(): ?Box {
+    public function getBoxObj(): ?Box
+    {
         return $this->box_id ? Box::getOne($this->box_id) : null;
     }
 

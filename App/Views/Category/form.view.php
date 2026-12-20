@@ -15,7 +15,7 @@ $error = fn (string $field): string => isset($errors[$field])
 
 <div class="card max-w-lg">
     <form action="?c=category&a=store" method="post">
-        <?php if ($category): ?>
+        <?php if ($category) : ?>
             <input type="hidden" name="id" value="<?= $category->getId() ?>">
         <?php endif; ?>
 

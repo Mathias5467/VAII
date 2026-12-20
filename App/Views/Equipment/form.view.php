@@ -21,7 +21,7 @@ $error = fn (string $field): string => isset($errors[$field])
 
 <div class="card max-w-xl">
     <form action="?c=equipment&a=store" method="post">
-        <?php if ($equipment): ?>
+        <?php if ($equipment) : ?>
             <input type="hidden" name="id" value="<?= $equipment->getId() ?>">
         <?php endif; ?>
 
@@ -43,7 +43,7 @@ $error = fn (string $field): string => isset($errors[$field])
             <label for="category_id">Kategória</label>
             <select id="category_id" name="category_id" required <?= $readonly ?>>
                 <option value="">Vyberte kategóriu</option>
-                <?php foreach ($categories as $category): ?>
+                <?php foreach ($categories as $category) : ?>
                     <option value="<?= $category->getId() ?>" <?= $values['category_id'] === (string)$category->getId() ? 'selected' : '' ?>>
                         <?= htmlspecialchars($category->getName()) ?>
                     </option>
@@ -56,7 +56,7 @@ $error = fn (string $field): string => isset($errors[$field])
             <label for="box_id">Umiestnenie</label>
             <select id="box_id" name="box_id" <?= $readonly ?>>
                 <option value="">Sklad (bez boxu)</option>
-                <?php foreach ($boxes as $box): ?>
+                <?php foreach ($boxes as $box) : ?>
                     <option value="<?= $box->getId() ?>" <?= $values['box_id'] === (string)$box->getId() ? 'selected' : '' ?>>
                         <?= htmlspecialchars($box->getCode() . ' - ' . $box->getDescription()) ?>
                     </option>
@@ -68,7 +68,7 @@ $error = fn (string $field): string => isset($errors[$field])
         <div class="field">
             <label for="status">Stav</label>
             <select id="status" name="status" required>
-                <?php foreach ($statuses as $status): ?>
+                <?php foreach ($statuses as $status) : ?>
                     <option value="<?= $status ?>" <?= $values['status'] === $status ? 'selected' : '' ?>>
                         <?= $status ?>
                     </option>
@@ -85,15 +85,15 @@ $error = fn (string $field): string => isset($errors[$field])
 </div>
 
 
-<?php if ($equipment): ?>
+<?php if ($equipment) : ?>
     <div class="card mt-6 max-w-3xl">
         <h2 class="mb-4 text-lg font-bold">Fotografie</h2>
 
-        <?php if (empty($photos)): ?>
+        <?php if (empty($photos)) : ?>
             <p class="mb-4 text-muted">Zatiaľ žiadne fotografie.</p>
-        <?php else: ?>
+        <?php else : ?>
             <div class="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-                <?php foreach ($photos as $photo): ?>
+                <?php foreach ($photos as $photo) : ?>
                     <figure>
                         <a href="?c=equipment&a=photo&id=<?= $photo->getId() ?>" target="_blank" rel="noopener">
                             <img src="?c=equipment&a=photo&id=<?= $photo->getId() ?>" loading="lazy"
@@ -102,7 +102,7 @@ $error = fn (string $field): string => isset($errors[$field])
                         </a>
                         <figcaption class="mt-1 flex items-center justify-between gap-2 text-xs text-muted">
                             <span><?= htmlspecialchars($photo->getCaption() ?? '') ?></span>
-                            <?php if ($user->hasRole('admin')): ?>
+                            <?php if ($user->hasRole('admin')) : ?>
                                 <form action="?c=equipment&a=deletePhoto" method="post"
                                       onsubmit="return confirm('Naozaj chcete zmazať túto fotografiu?')">
                                     <input type="hidden" name="id" value="<?= $photo->getId() ?>">

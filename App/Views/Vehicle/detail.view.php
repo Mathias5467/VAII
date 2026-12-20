@@ -1,4 +1,5 @@
 <?php
+
 /** @var \App\Models\Vehicle $vehicle */
 /** @var array $state */
 /** @var \Framework\Auth\AppUser $user */

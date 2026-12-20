@@ -20,10 +20,22 @@ class UserIdentity implements IIdentity
         $this->role = $user->getRole();
     }
 
-    public function getId(): int { return $this->id; }
-    public function getUsername(): string { return $this->username; }
-    public function getName(): string { return $this->name; }
-    public function getRole(): string { return $this->role; }
+    public function getId(): int
+    {
+        return $this->id;
+    }
+    public function getUsername(): string
+    {
+        return $this->username;
+    }
+    public function getName(): string
+    {
+        return $this->name;
+    }
+    public function getRole(): string
+    {
+        return $this->role;
+    }
 
     public function hasRole(string ...$roles): bool
     {

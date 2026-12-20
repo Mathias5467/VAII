@@ -118,7 +118,7 @@ class EquipmentController extends BaseController
         $equipment = $this->findEquipment($request->post('id'));
 
         foreach ($equipment->getPhotos() as $photo) {
-            $photo.delete();
+            $photo . delete();
         }
 
         $equipment->delete();
@@ -164,7 +164,7 @@ class EquipmentController extends BaseController
             throw new HttpException(404);
         }
 
-        return new class($photo->getPath(), $photo->getMime()) extends Response {
+        return new class ($photo->getPath(), $photo->getMime()) extends Response {
             public function __construct(private string $path, private string $mime)
             {
             }

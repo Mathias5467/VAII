@@ -22,7 +22,7 @@ $error = fn (string $field): string => isset($errors[$field])
             <label for="target_id">Položka</label>
             <select id="target_id" name="target_id" required>
                 <option value="">Vyberte</option>
-                <?php foreach ($targets as $target): ?>
+                <?php foreach ($targets as $target) : ?>
                     <option value="<?= $target->getId() ?>" <?= $values['target_id'] === (string)$target->getId() ? 'selected' : '' ?>>
                         <?= htmlspecialchars($target->getName()) ?>
                     </option>

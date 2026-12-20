@@ -22,7 +22,7 @@
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($users as $account): ?>
+            <?php foreach ($users as $account) : ?>
                 <?php $isSelf = $account->getId() === $user->getId(); ?>
                 <tr>
                     <td data-label="Meno">
@@ -39,9 +39,9 @@
                     <td data-label="Akcie">
                         <div class="flex gap-3">
                             <a href="?c=user&a=edit&id=<?= $account->getId() ?>" class="link-action">Upraviť</a>
-                            <?php if ($isSelf): ?>
+                            <?php if ($isSelf) : ?>
                                 <span class="text-muted">to si ty</span>
-                            <?php else: ?>
+                            <?php else : ?>
                                 <form action="?c=user&a=toggleActive" method="post"
                                       onsubmit="return confirm('<?= $account->isActive() ? 'Deaktivovať' : 'Aktivovať' ?> toto konto?')">
                                     <input type="hidden" name="id" value="<?= $account->getId() ?>">

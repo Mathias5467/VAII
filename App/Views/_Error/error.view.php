@@ -27,10 +27,10 @@ $text ??= $exception->getMessage();
         <i class="fa-solid fa-arrow-left"></i> Späť na úvod
     </a>
 
-    <?php if ($showDetail): ?>
+    <?php if ($showDetail) : ?>
         <details class="mt-8 text-left text-xs text-muted">
             <summary class="cursor-pointer">Podrobnosti (iba vo vývoji)</summary>
-            <?php for ($e = $exception; $e !== null; $e = $e->getPrevious()): ?>
+            <?php for ($e = $exception; $e !== null; $e = $e->getPrevious()) : ?>
                 <p class="mt-3">
                     <strong><?= htmlspecialchars(get_class($e)) ?></strong>: <?= htmlspecialchars($e->getMessage()) ?><br>
                     <?= htmlspecialchars($e->getFile()) ?>:<?= $e->getLine() ?>

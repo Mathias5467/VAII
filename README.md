@@ -152,3 +152,7 @@ Správca skladu (admin):
 - **−** Export zoznamu naloženej techniky do PDF.
 - **−** Notifikácie pri poškodení techniky alebo blížiacom sa servise.
 - **−** Záznam histórie zmien.
+
+## Poznámka k použitiu AI
+
+Formátovanie kódu podľa štandardu PSR-12 (automatická oprava nástrojom `phpcbf`, ktorou sa odstránili chyby kontroly v GitHub Actions) bolo spustené s pomocou AI asistenta. Ide len o zmenu zápisu kódu, funkčnosť sa nemenila.

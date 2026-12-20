@@ -15,7 +15,7 @@ $error = fn (string $field): string => isset($errors[$field])
 
 <div class="card max-w-lg">
     <form action="?c=vehicle&a=store" method="post">
-        <?php if ($vehicle): ?>
+        <?php if ($vehicle) : ?>
             <input type="hidden" name="id" value="<?= $vehicle->getId() ?>">
         <?php endif; ?>
 
@@ -36,7 +36,7 @@ $error = fn (string $field): string => isset($errors[$field])
         <div class="field">
             <label for="status">Stav</label>
             <select id="status" name="status" required>
-                <?php foreach (\App\Models\Vehicle::STATUSES as $status): ?>
+                <?php foreach (\App\Models\Vehicle::STATUSES as $status) : ?>
                     <option value="<?= $status ?>" <?= $values['status'] === $status ? 'selected' : '' ?>><?= $status ?></option>
                 <?php endforeach; ?>
             </select>

@@ -7,7 +7,7 @@ if (!$user->isLoggedIn()) {
 }
 ?>
 
-<?php if (!$user->isLoggedIn()): ?>
+<?php if (!$user->isLoggedIn()) : ?>
     <div class="w-full max-w-3xl py-8">
         <div class="mb-8 flex items-center gap-2 font-display text-xl font-bold">
             <span class="grid h-7 w-7 place-items-center rounded bg-accent text-xs text-ink">
@@ -63,7 +63,7 @@ if (!$user->isLoggedIn()) {
             </table>
         </div>
     </div>
-<?php else: ?>
+<?php else : ?>
     <div class="page-head">
         <h1 class="page-title">Prehľad skladu</h1>
         <span class="text-sm text-muted"><?= date('d. m. Y') ?></span>

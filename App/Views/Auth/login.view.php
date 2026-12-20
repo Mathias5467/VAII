@@ -19,7 +19,7 @@ $view->setLayout('auth');
         <div class="rounded-xl border border-line bg-surface p-6 shadow-sm">
             <h1 class="mb-4 text-2xl font-bold">Prihlásenie</h1>
 
-            <?php if (!empty($message)): ?>
+            <?php if (!empty($message)) : ?>
                 <div class="mb-4 rounded-md bg-danger/10 px-3 py-2 text-sm text-danger">
                     <i class="fa-solid fa-circle-exclamation mr-1"></i>
                     <?= htmlspecialchars($message) ?>

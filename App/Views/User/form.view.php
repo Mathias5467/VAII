@@ -16,7 +16,7 @@ $error = fn (string $field): string => isset($errors[$field])
 
 <div class="card max-w-xl">
     <form action="?c=user&a=store" method="post" autocomplete="off">
-        <?php if ($account): ?>
+        <?php if ($account) : ?>
             <input type="hidden" name="id" value="<?= $account->getId() ?>">
         <?php endif; ?>
 
@@ -45,11 +45,11 @@ $error = fn (string $field): string => isset($errors[$field])
         <div class="field">
             <label for="role">Rola</label>
             <select id="role" name="role" required <?= $isSelf ? 'disabled' : '' ?>>
-                <?php foreach (\App\Models\User::ROLES as $role => $label): ?>
+                <?php foreach (\App\Models\User::ROLES as $role => $label) : ?>
                     <option value="<?= $role ?>" <?= $values['role'] === $role ? 'selected' : '' ?>><?= $label ?></option>
                 <?php endforeach; ?>
             </select>
-            <?php if ($isSelf): ?>
+            <?php if ($isSelf) : ?>
                 <p class="text-xs text-muted">Vlastnú rolu nemožno zmeniť.</p>
             <?php endif; ?>
             <?= $error('role') ?>

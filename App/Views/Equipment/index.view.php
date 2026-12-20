@@ -14,7 +14,7 @@ $config = [
 
 <div class="page-head">
     <h1 class="page-title">Technika</h1>
-    <?php if ($isAdmin): ?>
+    <?php if ($isAdmin) : ?>
         <a href="?c=equipment&a=create" class="btn btn-primary">
             <i class="fa-solid fa-plus"></i> Pridať techniku
         </a>

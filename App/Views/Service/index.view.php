@@ -17,8 +17,8 @@ $date = fn (?string $value): string => $value ? date('d. m. Y', strtotime($value
 </div>
 
 <div class="mb-4 flex flex-wrap items-center gap-2">
-    <?php if (count($types) > 1): ?>
-        <?php foreach ($types as $key => $config): ?>
+    <?php if (count($types) > 1) : ?>
+        <?php foreach ($types as $key => $config) : ?>
             <a href="?c=service&type=<?= $key ?>" class="btn <?= $key === $type ? 'btn-primary' : '' ?>"><?= $config['label'] ?></a>
         <?php endforeach; ?>
         <span class="grow"></span>
@@ -40,7 +40,7 @@ $date = fn (?string $value): string => $value ? date('d. m. Y', strtotime($value
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($rows as $row): ?>
+            <?php foreach ($rows as $row) : ?>
                 <tr>
                     <td data-label="Položka" class="font-semibold"><?= htmlspecialchars($row['target']) ?></td>
                     <td data-label="Popis"><?= htmlspecialchars($row['description']) ?></td>
@@ -49,7 +49,7 @@ $date = fn (?string $value): string => $value ? date('d. m. Y', strtotime($value
                     <td data-label="Náklady"><?= $row['cost'] === null ? '-' : number_format((float)$row['cost'], 2, ',', ' ') . ' €' ?></td>
                     <td data-label="Akcie">
                         <div class="flex gap-3">
-                            <?php if ($row['date_to'] === null): ?>
+                            <?php if ($row['date_to'] === null) : ?>
                                 <form action="?c=service&a=finish" method="post"
                                       onsubmit="return confirm('Ukončiť tento servis?')">
                                     <input type="hidden" name="type" value="<?= $type ?>">
@@ -57,7 +57,7 @@ $date = fn (?string $value): string => $value ? date('d. m. Y', strtotime($value
                                     <button type="submit" class="link-action cursor-pointer">Ukončiť</button>
                                 </form>
                             <?php endif; ?>
-                            <?php if ($isAdmin): ?>
+                            <?php if ($isAdmin) : ?>
                                 <form action="?c=service&a=delete" method="post"
                                       onsubmit="return confirm('Naozaj chcete zmazať tento záznam?')">
                                     <input type="hidden" name="type" value="<?= $type ?>">
@@ -69,7 +69,7 @@ $date = fn (?string $value): string => $value ? date('d. m. Y', strtotime($value
                     </td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (empty($rows)): ?>
+            <?php if (empty($rows)) : ?>
                 <tr><td colspan="6" class="text-center text-muted">Žiadne záznamy.</td></tr>
             <?php endif; ?>
         </tbody>

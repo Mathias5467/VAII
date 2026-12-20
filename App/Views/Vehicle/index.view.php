@@ -12,7 +12,7 @@ $badge = [
 
 <div class="page-head">
     <h1 class="page-title">Vozidlá</h1>
-    <?php if ($isAdmin): ?>
+    <?php if ($isAdmin) : ?>
         <a href="?c=vehicle&a=create" class="btn btn-primary">
             <i class="fa-solid fa-plus"></i> Nové vozidlo
         </a>
@@ -30,7 +30,7 @@ $badge = [
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($vehicles as $vehicle): ?>
+            <?php foreach ($vehicles as $vehicle) : ?>
                 <?php $loaded = count($vehicle->getBoxes()); ?>
                 <tr>
                     <td data-label="Názov" class="font-semibold"><?= htmlspecialchars($vehicle->getName()) ?></td>
@@ -41,7 +41,7 @@ $badge = [
                     <td data-label="Akcie">
                         <div class="flex gap-3">
                             <a href="?c=vehicle&a=detail&id=<?= $vehicle->getId() ?>" class="link-action">Detail</a>
-                            <?php if ($isAdmin): ?>
+                            <?php if ($isAdmin) : ?>
                                 <a href="?c=vehicle&a=edit&id=<?= $vehicle->getId() ?>" class="link-action">Upraviť</a>
                                 <form action="?c=vehicle&a=delete" method="post"
                                       onsubmit="return confirm('Naozaj chcete zmazať toto vozidlo?')">
@@ -53,7 +53,7 @@ $badge = [
                     </td>
                 </tr>
             <?php endforeach; ?>
-            <?php if (empty($vehicles)): ?>
+            <?php if (empty($vehicles)) : ?>
                 <tr><td colspan="4" class="text-center text-muted">Zatiaľ žiadne vozidlá.</td></tr>
             <?php endif; ?>
         </tbody>

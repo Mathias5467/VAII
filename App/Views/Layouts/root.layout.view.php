@@ -56,7 +56,7 @@ $menu = [
             </label>
         </div>
 
-        <?php if ($isLogged): ?>
+        <?php if ($isLogged) : ?>
             <div class="user-card">
                 <span class="avatar"><?= htmlspecialchars($initials) ?></span>
                 <div>
@@ -67,8 +67,8 @@ $menu = [
         <?php endif; ?>
 
         <nav class="sidebar-nav">
-            <?php foreach ($menu as $item): ?>
-                <?php if (in_array($role, $item['roles'], true)): ?>
+            <?php foreach ($menu as $item) : ?>
+                <?php if (in_array($role, $item['roles'], true)) : ?>
                     <a href="?c=<?= $item['c'] ?>" class="nav-link <?= $current === $item['c'] ? 'is-active' : '' ?>">
                         <i class="fa-solid <?= $item['icon'] ?>"></i> <?= $item['label'] ?>
                     </a>
@@ -77,11 +77,11 @@ $menu = [
         </nav>
 
         <div class="sidebar-footer">
-            <?php if ($isLogged): ?>
+            <?php if ($isLogged) : ?>
                 <a href="?c=auth&a=logout" class="nav-link">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i> Odhlásiť sa
                 </a>
-            <?php else: ?>
+            <?php else : ?>
                 <a href="?c=auth&a=login" class="nav-link">
                     <i class="fa-solid fa-arrow-right-to-bracket"></i> Prihlásiť sa
                 </a>

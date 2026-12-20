@@ -7,7 +7,7 @@ $isAdmin = $user->hasRole('admin');
 
 <div class="page-head">
     <h1 class="page-title">Boxy</h1>
-    <?php if ($isAdmin): ?>
+    <?php if ($isAdmin) : ?>
         <a href="?c=box&a=create" class="btn btn-primary">
             <i class="fa-solid fa-plus"></i> Nový box
         </a>
@@ -21,27 +21,29 @@ $isAdmin = $user->hasRole('admin');
                 <th>Kód</th>
                 <th>Popis</th>
                 <th>Obsah</th>
-                <?php if ($isAdmin): ?><th>Akcie</th><?php endif; ?>
+                <?php if ($isAdmin) :
+                    ?><th>Akcie</th><?php
+                endif; ?>
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($boxes as $box): ?>
+            <?php foreach ($boxes as $box) : ?>
                 <?php $items = $box->getEquipment(); ?>
                 <tr>
                     <td data-label="Kód" class="font-mono font-semibold"><?= htmlspecialchars($box->getCode()) ?></td>
                     <td data-label="Popis"><?= htmlspecialchars($box->getDescription()) ?></td>
                     <td data-label="Obsah">
-                        <?php if (empty($items)): ?>
+                        <?php if (empty($items)) : ?>
                             <span class="text-muted">Prázdny</span>
-                        <?php else: ?>
+                        <?php else : ?>
                             <div class="flex flex-wrap gap-1">
-                                <?php foreach ($items as $item): ?>
+                                <?php foreach ($items as $item) : ?>
                                     <span class="rounded bg-page px-2 py-0.5 text-xs"><?= htmlspecialchars($item->getName()) ?></span>
                                 <?php endforeach; ?>
                             </div>
                         <?php endif; ?>
                     </td>
-                    <?php if ($isAdmin): ?>
+                    <?php if ($isAdmin) : ?>
                         <td data-label="Akcie">
                             <div class="flex gap-3">
                                 <a href="?c=box&a=edit&id=<?= $box->getId() ?>" class="link-action">Upraviť</a>
@@ -55,7 +57,7 @@ $isAdmin = $user->hasRole('admin');
                     <?php endif; ?>
                 </tr>
             <?php endforeach; ?>
-            <?php if (empty($boxes)): ?>
+            <?php if (empty($boxes)) : ?>
                 <tr><td colspan="<?= $isAdmin ? 4 : 3 ?>" class="text-center text-muted">Zatiaľ žiadne boxy.</td></tr>
             <?php endif; ?>
         </tbody>

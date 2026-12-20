@@ -11,7 +11,7 @@ class User extends Model
         self::ROLE_TECHNIK => 'Technik',
         self::ROLE_SOFER => 'Šofér',
     ];
-    
+
     public const ROLE_ADMIN = 'admin';
     public const ROLE_TECHNIK = 'technik';
     public const ROLE_SOFER = 'sofer';
@@ -25,22 +25,46 @@ class User extends Model
     protected int $is_active = 1;
     protected ?string $created_at = null;
 
-    public function getId(): int { return $this->id; }
+    public function getId(): int
+    {
+        return $this->id;
+    }
 
-    public function getUsername(): string { return $this->username; }
-    public function setUsername(string $username): void { $this->username = $username; }
+    public function getUsername(): string
+    {
+        return $this->username;
+    }
+    public function setUsername(string $username): void
+    {
+        $this->username = $username;
+    }
 
-    public function getPasswordHash(): string { return $this->password_hash; }
+    public function getPasswordHash(): string
+    {
+        return $this->password_hash;
+    }
     public function setPassword(string $password): void
     {
         $this->password_hash = password_hash($password, PASSWORD_DEFAULT);
     }
 
-    public function getName(): string { return $this->name; }
-    public function setName(string $name): void { $this->name = $name; }
+    public function getName(): string
+    {
+        return $this->name;
+    }
+    public function setName(string $name): void
+    {
+        $this->name = $name;
+    }
 
-    public function getRole(): string { return $this->role; }
-    public function setRole(string $role): void { $this->role = $role; }
+    public function getRole(): string
+    {
+        return $this->role;
+    }
+    public function setRole(string $role): void
+    {
+        $this->role = $role;
+    }
 
     public static function findByUsername(string $username): ?User
     {
@@ -48,11 +72,26 @@ class User extends Model
         return $users[0] ?? null;
     }
 
-    public function getEmail(): string { return $this->email; }
-    public function setEmail(string $email): void { $this->email = $email; }
+    public function getEmail(): string
+    {
+        return $this->email;
+    }
+    public function setEmail(string $email): void
+    {
+        $this->email = $email;
+    }
 
-    public function isActive(): bool { return $this->is_active === 1; }
-    public function setActive(bool $active): void { $this->is_active = $active ? 1 : 0; }
+    public function isActive(): bool
+    {
+        return $this->is_active === 1;
+    }
+    public function setActive(bool $active): void
+    {
+        $this->is_active = $active ? 1 : 0;
+    }
 
-    public function setCreatedAt(string $created_at): void { $this->created_at = $created_at; }
+    public function setCreatedAt(string $created_at): void
+    {
+        $this->created_at = $created_at;
+    }
 }
