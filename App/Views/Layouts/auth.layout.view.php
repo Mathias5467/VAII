@@ -19,7 +19,6 @@
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="<?= $link->asset('build/app.css') ?>">
-    <script type="module" src="<?= $link->asset('build/app.js') ?>"></script>
 </head>
 <body class="grid min-h-screen place-items-center p-4">
     <?= $contentHTML ?>

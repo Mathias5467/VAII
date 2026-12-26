@@ -117,7 +117,7 @@ Správca skladu (admin):
 
 ## Hlavné stránky aplikácie
 - **Landing page** - predstavenie systému, základné informácie a tlačidlo na prihlásenie (verejná).
-- **Prihlásenie** - formulár pre prihlásenie používateľa (asynchrónne, AJAX).
+- **Prihlásenie** - formulár pre prihlásenie používateľa.
 - **Dashboard** - rýchly prehľad: počet dostupnej techniky, techniky v servise, poškodenej techniky, stav vozidiel.
 - **Zoznam techniky** - tabuľka s vyhľadávaním a filtrovaním podľa stavu a kategórie (AJAX), zmena stavu priamo v tabuľke.
 - **Formulár techniky** - pridanie a úprava, galéria fotografií s nahrávaním.
@@ -140,14 +140,14 @@ Správca skladu (admin):
 - Evidencia servisu techniky a vozidiel.
 - Správa používateľov a rolí (admin).
 - Prehľad servisovanej techniky.
-- Asynchrónna komunikácia (AJAX): filtrovanie/vyhľadávanie v tabuľke techniky, zmena stavu zariadenia bez znovunačítania stránky a prihlásenie.
+- Asynchrónna komunikácia (AJAX): filtrovanie/vyhľadávanie v tabuľke techniky, zmena stavu zariadenia bez znovunačítania stránky a práca s boxmi vo vozidle.
 - Validácia vstupov na strane servera aj klienta (typ aj platná hodnota), ochrana proti SQL injection, heslá uložené ako hash.
 - Responzívny dizajn a spustenie v prostredí Docker s importom ukážkových dát.
 
 **Rozširujúce funkcie** (**+** hotové, **−** zatiaľ nie)
 - **+** Dashboard so štatistikami a grafmi dostupnosti.
 - **+** Kontrola kapacity vozidla a upozornenie na jeho preťaženie.
-- **+** Frontend v Reacte (zoznam techniky, boxy vo vozidle, dashboard, prihlásenie) a Tailwind CSS.
+- **+** Frontend v Reacte (zoznam techniky, boxy vo vozidle, dashboard) a Tailwind CSS.
 - **−** Plánovanie akcií (entita Event) a automatická kontrola dostupnosti techniky na dané obdobie.
 - **−** Export zoznamu naloženej techniky do PDF.
 - **−** Notifikácie pri poškodení techniky alebo blížiacom sa servise.

@@ -27,9 +27,11 @@ $isAdmin = $user->hasRole('admin');
             </tr>
         </thead>
         <tbody>
+            <!-- htmlspecialchars je ochrana pred XSS, vypise sa ako text a nespusti sa -->
             <?php foreach ($boxes as $box) : ?>
                 <?php $items = $box->getEquipment(); ?>
                 <tr>
+                    <!-- data-label - kvoli css na mobile, kazda bunka ma popis pred hodnotou -->
                     <td data-label="Kód" class="font-mono font-semibold"><?= htmlspecialchars($box->getCode()) ?></td>
                     <td data-label="Popis"><?= htmlspecialchars($box->getDescription()) ?></td>
                     <td data-label="Obsah">

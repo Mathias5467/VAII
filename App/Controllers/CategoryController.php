@@ -20,6 +20,7 @@ class CategoryController extends BaseController
 
     public function index(Request $request): Response
     {
+        // dotaz bez podmienky, bez parametrov, zoradene podla name
         return $this->html(['categories' => Category::getAll(null, [], 'name')]);
     }
 

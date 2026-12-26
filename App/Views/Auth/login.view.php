@@ -15,35 +15,33 @@ $view->setLayout('auth');
         SonusBox
     </div>
 
-    <div data-react="LoginForm">
-        <div class="rounded-xl border border-line bg-surface p-6 shadow-sm">
-            <h1 class="mb-4 text-2xl font-bold">Prihlásenie</h1>
+    <div class="rounded-xl border border-line bg-surface p-6 shadow-sm">
+        <h1 class="mb-4 text-2xl font-bold">Prihlásenie</h1>
 
-            <?php if (!empty($message)) : ?>
-                <div class="mb-4 rounded-md bg-danger/10 px-3 py-2 text-sm text-danger">
-                    <i class="fa-solid fa-circle-exclamation mr-1"></i>
-                    <?= htmlspecialchars($message) ?>
-                </div>
-            <?php endif; ?>
+        <?php if (!empty($message)) : ?>
+            <div class="mb-4 rounded-md bg-danger/10 px-3 py-2 text-sm text-danger">
+                <i class="fa-solid fa-circle-exclamation mr-1"></i>
+                <?= htmlspecialchars($message) ?>
+            </div>
+        <?php endif; ?>
 
-            <form method="post" action="<?= $link->url('login') ?>" class="space-y-4">
-                <div>
-                    <label for="username" class="mb-1 block text-sm font-semibold">Prihlasovacie meno</label>
-                    <input id="username" name="username" type="text" required autofocus
-                        class="w-full rounded-md border border-line-strong bg-surface px-3 py-2 focus:outline-2 focus:outline-accent">
-                </div>
+        <form method="post" action="<?= $link->url('login') ?>" class="space-y-4">
+            <div>
+                <label for="username" class="mb-1 block text-sm font-semibold">Prihlasovacie meno</label>
+                <input id="username" name="username" type="text" required autofocus
+                    class="w-full rounded-md border border-line-strong bg-surface px-3 py-2 focus:outline-2 focus:outline-accent">
+            </div>
 
-                <div>
-                    <label for="password" class="mb-1 block text-sm font-semibold">Heslo</label>
-                    <input id="password" name="password" type="password" required
-                        class="w-full rounded-md border border-line-strong bg-surface px-3 py-2 focus:outline-2 focus:outline-accent">
-                </div>
+            <div>
+                <label for="password" class="mb-1 block text-sm font-semibold">Heslo</label>
+                <input id="password" name="password" type="password" required
+                    class="w-full rounded-md border border-line-strong bg-surface px-3 py-2 focus:outline-2 focus:outline-accent">
+            </div>
 
-                <button type="submit" name="submit" class="w-full cursor-pointer rounded-md bg-ink px-4 py-2 font-semibold text-surface hover:bg-ink-soft">
-                    Prihlásiť sa
-                </button>
-            </form>
-        </div>
+            <button type="submit" name="submit" class="w-full cursor-pointer rounded-md bg-ink px-4 py-2 font-semibold text-surface hover:bg-ink-soft">
+                Prihlásiť sa
+            </button>
+        </form>
     </div>
 
     <p class="mt-4 text-center text-sm text-muted">Konto ti vytvorí správca skladu.</p>

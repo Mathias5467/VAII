@@ -4,6 +4,9 @@
 /** @var array $errors */
 
 $box = $box ?? null;
+
+// funkcia pre meno pola vrati HTML s chybovou hlaskou ak pre pole existuje
+// inak prazdny text, preto sa vola pod kazdym polom
 $error = fn (string $field): string => isset($errors[$field])
     ? '<p class="field-error">' . htmlspecialchars($errors[$field]) . '</p>'
     : '';

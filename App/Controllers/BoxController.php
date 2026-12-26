@@ -36,7 +36,7 @@ class BoxController extends BaseController
 
     public function edit(Request $request): Response
     {
-        $box = $this->findBox($request->get('id'));
+        $box = $this->findBox((int)$request->get('id'));
 
         return $this->form($box, $this->valuesOf($box));
     }
@@ -47,7 +47,7 @@ class BoxController extends BaseController
             throw new HttpException(405);
         }
 
-        $id = $request->post('id');
+        $id = (int)$request->post('id');
         $box = $id ? $this->findBox($id) : null;
 
         $values = [
@@ -55,16 +55,19 @@ class BoxController extends BaseController
             'description' => trim((string)$request->post('description')),
         ];
 
+        // validator skontroluje ci box existuje a posle id alebo 0, kontrola duplicity
         $validator = $this->validate($values, $box?->getId() ?? 0);
         if ($validator->fails()) {
             return $this->form($box, $values, $validator->errors())->setStatusCode(422);
         }
 
+        // ak box neexistuje vytvor
         $box ??= new Box();
         $box->setCode($values['code']);
         $box->setDescription($values['description']);
         $box->save();
 
+        // presmerovanie aby obnovenie neodoslalo formular znova
         return $this->redirect('?c=box');
     }
 
@@ -74,12 +77,12 @@ class BoxController extends BaseController
             throw new HttpException(405);
         }
 
-        $this->findBox($request->post('id'))->delete();
+        $this->findBox((int)$request->post('id'))->delete();
 
         return $this->redirect('?c=box');
     }
 
-    private function findBox(mixed $id): Box
+    private function findBox(int $id): Box
     {
         $box = $id ? Box::getOne($id) : null;
         if ($box === null) {
@@ -97,6 +100,7 @@ class BoxController extends BaseController
         ], 'form');
     }
 
+    // hodnoty na predvyplnenie formulara
     private function valuesOf(?Box $box): array
     {
         return [
@@ -111,6 +115,7 @@ class BoxController extends BaseController
             ->required('code', $values['code'], 'Kód')
             ->maxLength('code', $values['code'], 50, 'Kód')
             ->matches('code', $values['code'], '/^[A-Za-z0-9-]+$/', 'Kód smie obsahovať len písmená bez diakritiky, čísla a pomlčku.')
+            // $ignoreId zabezpeci ze pri dotaze sa nebude porovnavat sam so sebou
             ->check('code', Box::getCount('code = ? AND id <> ?', [$values['code'], $ignoreId]) === 0, 'Box s týmto kódom už existuje.')
             ->required('description', $values['description'], 'Popis')
             ->maxLength('description', $values['description'], 255, 'Popis');
