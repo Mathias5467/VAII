@@ -115,7 +115,7 @@ class EquipmentController extends BaseController
             throw new HttpException(405);
         }
 
-        $equipment = $this->findEquipment($request->post('id'));
+        $equipment = $this->findEquipment((int)$request->post('id'));
 
         foreach ($equipment->getPhotos() as $photo) {
             $photo->delete();
@@ -135,6 +135,7 @@ class EquipmentController extends BaseController
         $pages = max(1, (int)ceil($total / $perPage));
         $page = min(max(1, (int)$request->get('page')), $pages);
 
+        // podmienka, hodnoty, usporiadanie, limit, offset
         $items = Equipment::getAll($where, $params, $this->orderBy($request), $perPage, ($page - 1) * $perPage);
 
         return $this->json([
@@ -163,7 +164,7 @@ class EquipmentController extends BaseController
             throw new HttpException(405);
         }
 
-        $equipment = $this->findEquipment($request->get('id'));
+        $equipment = $this->findEquipment((int)$request->get('id'));
         $file = $request->file('photo');
         $file = $file instanceof UploadedFile ? $file : null;
         $caption = trim((string)$request->post('caption'));
@@ -205,7 +206,7 @@ class EquipmentController extends BaseController
         return $this->redirect('?c=equipment&a=edit&id=' . $equipmentId);
     }
 
-    private function findEquipment(mixed $id): Equipment
+    private function findEquipment(int $id): Equipment
     {
         $equipment = $id ? Equipment::getOne($id) : null;
         if ($equipment === null) {
@@ -257,6 +258,7 @@ class EquipmentController extends BaseController
 
         $search = trim((string)$request->get('search'));
         if ($search !== '') {
+            // pred specialne znaky da backslash
             $like = '%' . addcslashes($search, '%_\\') . '%';
             $conditions[] = '(serial_number LIKE ? OR name LIKE ?)';
             array_push($params, $like, $like);
@@ -310,6 +312,7 @@ class EquipmentController extends BaseController
         ServiceSync::sync($equipment, $oldStatus, $this->user->getId());
     }
 
+    // order by sa neda spravit parametricky preto robime whitelist
     private function orderBy(Request $request): string
     {
         $column = self::SORTABLE[(string)$request->get('sort')] ?? self::SORTABLE['name'];

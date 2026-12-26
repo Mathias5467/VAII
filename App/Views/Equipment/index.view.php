@@ -22,5 +22,6 @@ $config = [
 </div>
 
 <div data-react="EquipmentTable" data-config="<?= htmlspecialchars(json_encode($config, JSON_UNESCAPED_UNICODE)) ?>">
+    <!-- ak je JS vypnuty -->
     <noscript>Na zobrazenie zoznamu techniky je potrebný JavaScript.</noscript>
 </div>

@@ -1,4 +1,5 @@
 async function request(url, options = {}) {
+  // serveru hovori ze chceme json
   const response = await fetch(url, {
     ...options,
     headers: { Accept: 'application/json', ...options.headers },
@@ -17,6 +18,8 @@ async function request(url, options = {}) {
   return response.json()
 }
 
+// poziadavka je formular
+// odpoved json
 export const getJson = (url, signal) => request(url, { signal })
 
 export const postForm = (url, fields) =>

@@ -464,6 +464,28 @@
     font-weight: 700;
   }
 
+  .equipment-form {
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+    display: grid;
+  }
+
+  .equipment-form.is-single {
+    grid-template-columns: minmax(0, 640px);
+  }
+
+  .equipment-form > .card {
+    max-width: none;
+    margin-top: 0;
+  }
+
+  @media (max-width: 900px) {
+    .equipment-form, .equipment-form.is-single {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .card {
     background: var(--color-surface);
     border: 1px solid var(--color-line);

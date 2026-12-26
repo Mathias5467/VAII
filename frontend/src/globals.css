@@ -2,6 +2,7 @@
 
 @source "../../App/Views";
 
+/* moje triedy pod Tailwindom */
 @layer components {
     
     @theme static {

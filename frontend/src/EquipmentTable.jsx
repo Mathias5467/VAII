@@ -38,6 +38,9 @@ export default function EquipmentTable({ config }) {
     const [savingId, setSavingId] = useState(null);
     const [sort, setSort] = useState({ column: 'name', dir: 'asc' });
 
+    // nacitanie dat objekt rozlozi do parametrov
+    // poziadavka az 250 ms po poslednej zmene
+    // AbortController ak sa stav zmeni skor ako odpoved dorazi, stara poziadavka sa zrusi
     useEffect(() => {
         const controller = new AbortController();
         setLoading(true);
